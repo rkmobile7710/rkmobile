@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body { @apply bg-surface text-ink font-sans antialiased; }
+.container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+.btn { @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-50; }
+.btn-primary { @apply bg-brand text-white hover:bg-blue-700; }
+.btn-accent { @apply bg-accent text-navy hover:bg-amber-400; }
+.btn-outline { @apply border border-slate-300 bg-white text-ink hover:border-brand hover:text-brand; }
+.input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Page headings and spacing used everywhere */
+.h1 { @apply text-2xl font-bold text-navy sm:text-3xl; }
+.h2 { @apply text-xl font-bold text-navy; }
+.page-in { animation: page-in .25s ease-out both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .page-in { animation: none; } * { scroll-behavior: auto !important; } }
+.skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-brand focus:shadow-lg; }
+:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+html { -webkit-text-size-adjust: 100%; }
+img { max-width: 100%; }
+input, select, textarea { font-size: 16px; }              /* stops iOS from zooming into fields */
+@media (min-width: 640px) { input, select, textarea { font-size: 14px; } }
+
+/* Admin tables: one card per row on phones */
+@media (max-width: 767px) {
+  .rtable, .rtable tbody, .rtable tr, .rtable td { display: block; width: 100%; }
+  .rtable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .rtable tbody tr { border-top: 8px solid #f1f5f9; padding: .5rem 0; }
+  .rtable tbody tr:first-child { border-top: 0; }
+  .rtable td { border-top: 0 !important; padding: .35rem 1rem; display: flex; gap: .75rem; justify-content: space-between; align-items: center; text-align: right; }
+  .rtable td::before { content: attr(data-label); flex: none; max-width: 40%; text-align: left; font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .03em; color: #64748b; }
+}
+
+/* grid children may shrink below their content width, so wide tables scroll inside their own box instead of stretching the page */
+.grid > * { min-width: 0; }

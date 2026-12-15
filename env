@@ -1,0 +1,4 @@
+# RK MOBILE: Supabase project "rk-mobile" (ap-south-1, Mumbai)
+# Public anon key only. Never put the service_role key here: every VITE_* value is visible to all visitors.
+VITE_SUPABASE_URL=https://kgqmtlxwyewtbgyxcphp.supabase.co
+VITE_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtncW10bHh3eWV3dGJneXhjcGhwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczMjgxMDQsImV4cCI6MjExMjkwNDEwNH0.pmhnHct268hO8nZ1ayVRBAfXX0bN0dKCY8COOVMVuhY
