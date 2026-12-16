@@ -7,14 +7,24 @@ import { useAuth } from '../../context/AuthContext.jsx'
 import Sidebar from '../components/shell/Sidebar.jsx'
 import TopBar from '../components/shell/TopBar.jsx'
 import { attentionItems } from '../lib/stats.js'
+import { AlertCircle, CheckCircle2, X } from 'lucide-react'
+import { Skeleton, TableSkeleton } from '../components/ui.jsx'
 
 const COLLAPSE_KEY = 'rk-admin-sidebar-collapsed'
 const readCollapsed = () => { try { return localStorage.getItem(COLLAPSE_KEY) === '1' } catch { return false } }
 
 function AdminToast() {
-  const { toast } = useAdmin()
+  const { toast, dismissToast } = useAdmin()
   if (!toast) return null
-  return <div key={toast.k} role="status" className={`fixed bottom-6 left-1/2 z-[70] -translate-x-1/2 rounded-full px-5 py-2.5 text-sm font-medium text-white shadow-lg ${toast.type === 'err' ? 'bg-red-600' : 'bg-navy'}`}>{toast.msg}</div>
+  const err = toast.type === 'err', Icon = err ? AlertCircle : CheckCircle2
+  return (
+    <div className="pointer-events-none fixed inset-x-0 bottom-6 z-[90] flex justify-center px-4">
+      <div key={toast.k} role={err ? 'alert' : 'status'} className={`toast-in pointer-events-auto flex max-w-md items-start gap-2.5 rounded-xl py-3 pl-4 pr-2 text-sm font-medium text-white shadow-lift ${err ? 'bg-red-600' : 'bg-navy'}`}>
+        <Icon size={18} className="mt-0.5 shrink-0" aria-hidden="true" /><span className="min-w-0 break-words">{toast.msg}</span>
+        <button type="button" aria-label="Dismiss message" onClick={dismissToast} className="shrink-0 rounded-md p-1 text-white/70 hover:bg-white/15 hover:text-white"><X size={14} /></button>
+      </div>
+    </div>
+  )
 }
 
 function Shell() {
@@ -66,7 +76,7 @@ function Shell() {
           alerts={attentionItems({ orders, bookings, products })} who={who} initial={initial} email={user?.email} onLogout={logout} />
         <main className="mx-auto max-w-[1600px] p-4 sm:p-6">
           {loadError && <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-sm text-red-700">Could not load data: {loadError}</p>}
-          {loading ? <div className="space-y-3"><div className="h-24 animate-pulse rounded-xl bg-slate-200" /><div className="h-64 animate-pulse rounded-xl bg-slate-200" /></div> : <Outlet />}
+          {loading ? <div role="status" aria-label="Loading" className="space-y-4"><Skeleton className="h-9 w-48" /><div className="grid grid-cols-2 gap-3 lg:grid-cols-4"><Skeleton className="h-16" /><Skeleton className="h-16" /><Skeleton className="h-16" /><Skeleton className="h-16" /></div><TableSkeleton /></div> : <Outlet />}
         </main>
       </div>
       <AdminToast />

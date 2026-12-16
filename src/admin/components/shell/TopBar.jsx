@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
-import { Bell, ChevronDown, ChevronRight, ExternalLink, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Settings, ShoppingBag, CalendarCheck, AlertTriangle, CheckCircle2 } from 'lucide-react'
+import { Bell, ChevronDown, ChevronRight, ExternalLink, UserCircle, LogOut, Menu, PanelLeftClose, PanelLeftOpen, Settings, ShoppingBag, CalendarCheck, AlertTriangle, CheckCircle2 } from 'lucide-react'
 import { NAV_ITEMS } from './nav.js'
 
 // Button + floating panel. Closes on outside click, Escape and page change.
@@ -29,7 +29,7 @@ const icons = { orders: [ShoppingBag, 'bg-amber-100 text-amber-700'], bookings: 
 
 export default function TopBar({ shopName, collapsed, onToggle, onMenu, alerts, who, initial, email, onLogout }) {
   const { pathname } = useLocation()
-  const page = NAV_ITEMS.find(([to]) => pathname.startsWith(to))?.[1] || 'Admin'
+  const page = NAV_ITEMS.find(([to]) => pathname.startsWith(to))?.[1] || (pathname.startsWith('/admin/profile') ? 'My Profile' : 'Admin')
   const total = alerts.reduce((s, a) => s + a.count, 0)
   const icon = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-slate-600 transition hover:bg-slate-100 hover:text-navy'
   const item = 'flex items-center gap-3 px-4 py-2.5 text-sm font-medium hover:bg-slate-50'
@@ -59,6 +59,7 @@ export default function TopBar({ shopName, collapsed, onToggle, onMenu, alerts, 
             <ChevronDown size={14} className="hidden text-slate-400 sm:block" /></>}>
           <div className="border-b border-slate-100 px-4 py-3"><p className="truncate text-sm font-bold text-navy">{who}</p>{email && <p className="truncate text-xs text-slate-500">{email}</p>}
             <span className="mt-1 inline-block rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-brand">Administrator</span></div>
+          <Link to="/admin/profile" className={item}><UserCircle size={16} /> My profile</Link>
           <Link to="/admin/settings" className={item}><Settings size={16} /> Shop settings</Link>
           <Link to="/" target="_blank" className={item}><ExternalLink size={16} /> View website</Link>
           <button onClick={onLogout} className={`${item} w-full border-t border-slate-100 text-red-600`}><LogOut size={16} /> Logout</button>

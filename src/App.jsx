@@ -26,6 +26,7 @@ const AdminBookings = lazy(() => import('./admin/pages/Bookings.jsx'))
 const AdminInventory = lazy(() => import('./admin/pages/Inventory.jsx'))
 const AdminBanners = lazy(() => import('./admin/pages/Banners.jsx'))
 const AdminSettings = lazy(() => import('./admin/pages/Settings.jsx'))
+const AdminProfile = lazy(() => import('./admin/pages/Profile.jsx'))
 import { Navigate } from 'react-router-dom'
 
 export default function App() {
@@ -44,6 +45,7 @@ export default function App() {
         <Route path="bookings" element={<AdminBookings />} />
         <Route path="banners" element={<AdminBanners />} />
         <Route path="settings" element={<AdminSettings />} />
+        <Route path="profile" element={<AdminProfile />} />
       </Route>
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />

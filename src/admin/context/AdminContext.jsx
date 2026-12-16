@@ -20,7 +20,8 @@ export function AdminProvider({ children }) {
   const [loadError, setLoadError] = useState('')
   const [toast, setToast] = useState(null)
 
-  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 3000); return () => clearTimeout(t) }, [toast])
+  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), toast.type === 'err' ? 6000 : 3500); return () => clearTimeout(t) }, [toast])   // errors stay longer so they can be read
+  const dismissToast = useCallback(() => setToast(null), [])
   const notify = useCallback((msg, type = 'ok') => setToast({ msg, type, k: Date.now() }), [])
 
   const loaders = useMemo(() => ({
@@ -63,7 +64,7 @@ export function AdminProvider({ children }) {
   }
 
   const value = {
-    ...data, loading, loadError, toast, notify, reload, activity,
+    ...data, loading, loadError, toast, notify, dismissToast, reload, activity,
     saveProduct: (p) => run(() => api.saveProduct(p, find('products', p.id)), ['products'], describeProduct(p)),
     deleteProduct: (p) => run(() => api.deleteProduct(p), ['products'], `Deleted product "${p.name}"`),
     saveCategory: (c) => run(() => api.saveCategory(c, find('categories', c.id)), ['categories'], `${c.id ? 'Updated' : 'Added'} category "${c.name}"`),
