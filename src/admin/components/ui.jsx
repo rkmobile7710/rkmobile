@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
+import Overlay from '../../components/Overlay.jsx'
 import { X, AlertTriangle, ImagePlus } from 'lucide-react'
 import { useAdmin } from '../context/AdminContext.jsx'
 import { validateImage } from '../../services/storage.js'
@@ -11,16 +12,15 @@ export const PageHeader = ({ title, subtitle, children }) => (
 )
 
 export function Modal({ title, onClose, children, wide }) {
-  useEffect(() => { const h = (e) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h) }, [onClose])
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 sm:items-center sm:p-4" onMouseDown={onClose}>
-      <div role="dialog" aria-modal="true" aria-label={title} onMouseDown={(e) => e.stopPropagation()}
-        className={`max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-white p-5 sm:rounded-2xl ${wide ? 'max-w-3xl' : 'max-w-lg'}`}>
+    <Overlay onClose={onClose}>
+      <div role="dialog" aria-modal="true" aria-label={title}
+        className={`sheet-in max-h-[92vh] w-full overflow-y-auto rounded-t-2xl bg-white p-5 sm:rounded-2xl ${wide ? 'max-w-3xl' : 'max-w-lg'}`}>
         <div className="mb-4 flex items-center justify-between"><h2 className="text-lg font-bold text-navy">{title}</h2>
           <button onClick={onClose} aria-label="Close" className="rounded p-1 hover:bg-slate-100"><X size={20} /></button></div>
         {children}
       </div>
-    </div>
+    </Overlay>
   )
 }
 

@@ -12,11 +12,11 @@ export const categories = ['smartphones', 'keypad-phones', 'chargers', 'earphone
 export const products = Array.from({ length: 30 }, (_, i) => {
   const cat = categories[i % categories.length]
   const price = 199 + i * 110, mrp = i % 3 === 0 ? price : price + 150
-  return { id: id(i + 1), name: `Test Product ${i + 1} with a rather long name to check wrapping on small cards`, sku: `SKU-${i + 1}`, brand: 'Brand', description: 'Genuine product with warranty. '.repeat(4),
+  return { id: id(i + 1), name: `Test Product ${i + 1} with a rather long name to check wrapping on small cards`, sku: `SKU-${i + 1}`, brand: ['Mi', 'Boat', 'Samsung', 'Realme'][i % 4], description: 'Genuine product with warranty. '.repeat(4),
     price, mrp, stock: i === 4 ? 0 : i === 5 ? 2 : 20, specs: { Warranty: '1 year' }, category_id: cat.id, is_featured: i < 5, is_published: i !== 29,
-    rating_avg: 0, review_count: 0, sold_count: i < 4 ? 10 - i : 0, created_at: `2026-11-${String(30 - i).padStart(2, '0')}T10:00:00Z`, updated_at: now,
+    rating_avg: i === 1 ? 4.5 : i === 2 ? 3.8 : 0, review_count: i === 1 ? 12 : i === 2 ? 5 : 0, sold_count: i < 4 ? 10 - i : 0, created_at: `2026-11-${String(30 - i).padStart(2, '0')}T10:00:00Z`, updated_at: now,
     discount_pct: mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0,
-    product_images: i % 2 === 0 ? [{ id: id(500 + i), storage_path: `p/${i}.webp`, sort_order: 0 }] : [] }
+    product_images: i % 4 === 0 ? [0, 1, 2].map((k) => ({ id: id(500 + i * 3 + k), storage_path: `p/${i}-${k}.webp`, sort_order: k })) : i % 2 === 0 ? [{ id: id(500 + i * 3), storage_path: `p/${i}.webp`, sort_order: 0 }] : [] }
 })
 
 const settings = { id: 1, shop_name: 'RK MOBILE', owner_name: 'Owner', phone: '9876543210', whatsapp_number: '919876543210', address: 'Revtipur Dumderwa, Ghazipur, Uttar Pradesh, India',
@@ -71,8 +71,11 @@ export async function handle(route) {
   const json = (status, body, extra = {}) => route.fulfill({ status, contentType: 'application/json', headers: { 'access-control-allow-origin': '*', 'access-control-expose-headers': 'content-range', ...extra }, body: JSON.stringify(body) })
   if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': '*' } })
   const p = url.pathname
-  if (p.startsWith('/storage/v1/object/public/')) return route.fulfill({ status: 200, contentType: 'image/png', headers: { 'access-control-allow-origin': '*' },
-    body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==', 'base64') })
+  if (p.startsWith('/storage/v1/object/public/')) {
+    const label = p.split('/').pop().replace('.webp', ''), hue = [...label].reduce((h, c) => (h * 31 + c.charCodeAt(0)) % 360, 7)
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800"><rect width="800" height="800" fill="#fff"/><rect x="250" y="90" width="300" height="620" rx="44" fill="hsl(${hue},55%,42%)"/><rect x="270" y="125" width="260" height="550" rx="26" fill="hsl(${hue},60%,72%)"/><circle cx="400" cy="660" r="16" fill="#fff"/><text x="400" y="400" font-size="46" text-anchor="middle" font-family="sans-serif" fill="#101827">${label}</text></svg>`
+    return route.fulfill({ status: 200, contentType: 'image/svg+xml', headers: { 'access-control-allow-origin': '*' }, body: svg })
+  }
   if (p.startsWith('/auth/v1/user')) return json(200, { id: ADMIN.id, email: ADMIN.email, aud: 'authenticated', role: 'authenticated', app_metadata: {}, user_metadata: {}, created_at: now })
   if (p.startsWith('/auth/v1/')) return json(400, { error: 'unsupported', error_description: 'Mock auth: only the stored session works' })
   if (p.startsWith('/rest/v1/rpc/')) {

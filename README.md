@@ -5,7 +5,7 @@ A complete e-commerce website for a mobile shop (Ghazipur, Uttar Pradesh): custo
 **Stack:** React 18, Vite 5, Tailwind CSS, React Router, TanStack Query, Framer Motion (lazy), Supabase (Postgres, Auth, Storage, Row Level Security), Vercel (hosting + 3 small serverless functions for SEO).
 
 ## Features
-**Customers:** browse with search, category, price, rating and sort filters (server-side, 12 per page) · product pages with gallery, stock status, reviews · cart (saved on the device, live price/stock) · checkout (Cash on Delivery, Shop Pickup; WhatsApp confirmation) · order history with status · wishlist (synced to the account) · ratings and reviews with photos (verified-purchase badge) · service booking (repair, software, printing, forms, etc.) · WhatsApp chat button.
+**Customers:** browse with live search suggestions (recent searches, highlighted matches), category / price / brand / rating / stock / discount filters with live counts, active-filter chips, sorting, grid or list view, a mobile filter sheet, "Load More" (12 at a time) and Recently Viewed. The listing loads the published catalogue once (cached) and filters, sorts and searches it in the browser; every state lives in the URL so links and the back button work. Preferences (recent searches, recently viewed ids, grid/list) are kept in localStorage only · product pages with gallery, stock status, reviews · cart (saved on the device, live price/stock) · checkout (Cash on Delivery, Shop Pickup; WhatsApp confirmation) · order history with status · wishlist (synced to the account) · ratings and reviews with photos (verified-purchase badge) · service booking (repair, software, printing, forms, etc.) · WhatsApp chat button.
 
 **Admin (`/admin`):** dashboard · products (images, specs, publish/feature) · categories · banners · orders (status workflow, payment status, WhatsApp to customer) · inventory (add/remove/set stock, low-stock warnings) · reviews moderation · bookings · shop settings (name, phone, WhatsApp, hours, COD on/off). Tables turn into cards on phones.
 
@@ -71,6 +71,7 @@ Check that `.env` is not in `git status` before the first commit.
 npm test          # 20 unit tests (cart maths, validation, SEO helpers)
 npm run test:db   # ~228 database checks on a throw-away local Postgres (RLS, order flow, stock, throttles, reviews)
 # browser smoke test, 6 screen sizes, against a mock backend:
+# popup (Book Now) check: node tests/e2e/modal.mjs
 VITE_SUPABASE_URL=https://mock.supabase.co VITE_SUPABASE_ANON_KEY=mock npx vite build --outDir dist-e2e && node tests/e2e/run.mjs
 ```
 The browser test replaces Supabase with an in-memory mock, so it checks the interface (overflow, console errors, broken images, cart/checkout flow), not the real database. The database rules are covered by `test:db`.

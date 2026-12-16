@@ -13,8 +13,21 @@ body { @apply bg-surface text-ink font-sans antialiased; }
 /* Page headings and spacing used everywhere */
 .h1 { @apply text-2xl font-bold text-navy sm:text-3xl; }
 .h2 { @apply text-xl font-bold text-navy; }
-.page-in { animation: page-in .25s ease-out both; }
-@keyframes page-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.page-in { animation: page-in .3s ease-out backwards; }   /* "backwards": nothing is left applied afterwards, so fixed children are never affected */
+@keyframes page-in { from { opacity: 0; transform: translateY(8px); } }
+.overlay-in { animation: fade-in .2s ease-out; }
+.sheet-in { animation: sheet-in .25s cubic-bezier(.2,.8,.2,1); }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(24px) scale(.98); } }
+.nav-link { position: relative; }
+.nav-link::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; border-radius: 2px; background: #fbbf24; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.nav-link:hover::after, .nav-link.active::after { transform: scaleX(1); }
+.icon-btn { transition: transform .15s ease, color .15s ease; }
+.icon-btn:hover { transform: translateY(-2px) scale(1.08); color: #fbbf24; }
+.icon-btn:active { transform: scale(.92); }
+.btn { transition: transform .15s ease, background-color .2s ease, box-shadow .2s ease, opacity .2s; }
+.btn:active:not(:disabled) { transform: scale(.97); }
+a, button { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) { .page-in { animation: none; } * { scroll-behavior: auto !important; } }
 .skip-link { @apply sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-brand focus:shadow-lg; }
 :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
@@ -35,3 +48,27 @@ input, select, textarea { font-size: 16px; }              /* stops iOS from zoom
 
 /* grid children may shrink below their content width, so wide tables scroll inside their own box instead of stretching the page */
 .grid > * { min-width: 0; }
+
+/* ---- Phase 1: storefront home + navbar ---- */
+html { scroll-behavior: smooth; }
+.section-anchor { scroll-margin-top: 9.5rem; }
+.card-lift { transition: transform .25s ease, box-shadow .25s ease; }
+.card-lift:hover { transform: translateY(-4px); box-shadow: 0 10px 30px -8px rgba(16,24,39,.22); }
+@keyframes ann-in { from { opacity: 0; transform: translateY(6px); } }
+.ann-in { animation: ann-in .4s ease-out; }
+@media (prefers-reduced-motion: reduce) { .ann-in { animation: none; } html { scroll-behavior: auto; } }
+
+/* ---- Phase 2: product cards, quick view, product page ---- */
+.wa-fab { transition: transform .15s ease, bottom .25s ease; }
+@media (max-width: 1023px) { .has-buybar .wa-fab { bottom: 5.25rem; } }   /* lift the WhatsApp button above the sticky Add to Cart bar */
+@media (prefers-reduced-motion: reduce) { .sheet-in, .overlay-in { animation: none; } }
+
+
+/* ---- Phase 3: listing, filters, search ---- */
+.chip-in { animation: chip-in .2s ease-out backwards; }
+@keyframes chip-in { from { opacity: 0; transform: scale(.9); } }
+.results-in { animation: results-in .25s ease-out backwards; }
+@keyframes results-in { from { opacity: 0; transform: translateY(6px); } }
+.snap-row { scroll-snap-type: x proximity; }
+.snap-row > * { scroll-snap-align: start; }
+@media (prefers-reduced-motion: reduce) { .chip-in, .results-in { animation: none; } }

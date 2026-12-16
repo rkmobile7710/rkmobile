@@ -81,7 +81,8 @@ for (const [name, w, h] of sizes) {
   const count = await page.locator('[data-testid="card-add"]').count()
   if (count !== 12) note(`[flow] /products should show 12 cards on page 1, found ${count}`)
   const total = await page.locator('text=/29 products/').count(); if (!total) note('[flow] products total (29 published) not shown')
-  await page.getByRole('button', { name: 'Next page' }).click(); await page.waitForURL(/page=2/)
+  await page.getByTestId('load-more').click(); await page.waitForURL(/page=2/)    // Phase 3: "Load More" replaced the numbered pages
+  const more = await page.locator('[data-testid="card-add"]').count(); if (more !== 24) note(`[flow] Load More should show 24 cards, found ${more}`)
   await page.locator('[data-testid="card-add"]').first().click()
   await page.goto(BASE + `/products/${pid(2)}`, { waitUntil: 'networkidle' })
   await page.getByTestId('add-to-cart').click()

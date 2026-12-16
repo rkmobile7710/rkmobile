@@ -11,6 +11,12 @@ export const useProductsPage = (params) => {
   const q = useQuery({ queryKey: ['products-page', params], queryFn: () => api.fetchProductsPage(params), placeholderData: keepPreviousData, ...SHORT })
   return { items: q.data?.items || [], total: q.data?.total || 0, loading: q.isLoading, fetching: q.isFetching, error: q.error, refetch: q.refetch }
 }
+// Whole catalogue for the listing / search (see fetchCatalogue). `enabled` lets the search box wait until it is used.
+export const useCatalogue = ({ enabled = true } = {}) => {
+  const q = useQuery({ queryKey: ['catalogue'], queryFn: api.fetchCatalogue, enabled, ...SHORT })
+  return { products: q.data || EMPTY, loading: enabled && q.isLoading, error: q.error, refetch: q.refetch, ready: !!q.data }
+}
+const EMPTY = []
 export const useProductsByIds = (ids) => {
   const key = [...new Set(ids)].sort()
   const q = useQuery({ queryKey: ['products-by-ids', key], queryFn: () => api.fetchProductsByIds(key), enabled: key.length > 0, ...SHORT })

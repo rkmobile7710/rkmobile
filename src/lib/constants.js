@@ -1,5 +1,10 @@
 export const LOW_STOCK = 5
 
+// Storefront badges are DERIVED from fields products already have (no new database columns):
+//   Bestseller  = sold_count >= BESTSELLER_MIN_SOLD     New Arrival = created within NEW_ARRIVAL_DAYS     Limited Stock = stock <= LOW_STOCK
+export const BESTSELLER_MIN_SOLD = 10
+export const NEW_ARRIVAL_DAYS = 30
+
 // [db value, label shown in the UI]
 export const ORDER_STATUS_LIST = [
   ['pending', 'Pending'], ['confirmed', 'Confirmed'], ['processing', 'Processing'],

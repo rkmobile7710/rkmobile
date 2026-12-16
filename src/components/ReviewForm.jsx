@@ -25,7 +25,7 @@ export default function ReviewForm({ product }) {
 
   const mine = useQuery({ queryKey: ['my-review', user?.id, product.id], queryFn: () => fetchMyReview(user.id, product.id), enabled: !!user })
   const eligible = useQuery({ queryKey: ['verified-eligible', user?.id, product.id], queryFn: () => fetchVerifiedEligibility(user.id, product.id), enabled: !!user })
-  const refresh = () => ['reviews', 'review-summary', 'my-review', 'product', 'products-page', 'home-products', 'related', 'products-by-ids', 'testimonials'].forEach((k) => qc.invalidateQueries({ queryKey: [k] }))
+  const refresh = () => ['reviews', 'review-summary', 'my-review', 'product', 'products-page', 'catalogue', 'home-products', 'related', 'products-by-ids', 'testimonials'].forEach((k) => qc.invalidateQueries({ queryKey: [k] }))
 
   if (loading) return null
   if (!user) return (

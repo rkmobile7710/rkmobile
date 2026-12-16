@@ -9,7 +9,8 @@ const LIST_COLS = 'id, name, sku, brand, price, mrp, stock, category_id, is_feat
 const imgFirst = 'product_images(id, storage_path, sort_order)'
 const catSel = (inner) => (inner ? 'categories!inner(id, name, slug, icon)' : 'categories(id, name, slug, icon)')
 const listSelect = (inner = false) => `${LIST_COLS}, ${catSel(inner)}, ${imgFirst}`
-const firstImage = (q) => q.order('sort_order', { referencedTable: 'product_images' }).limit(1, { referencedTable: 'product_images' })
+// Cards show the first photo and swap to the second on hover, so two photos per product are fetched for lists.
+const firstImage = (q) => q.order('sort_order', { referencedTable: 'product_images' }).limit(2, { referencedTable: 'product_images' })
 export const PAGE_SIZE = 12
 
 // Characters that have a meaning inside a PostgREST filter string are removed from the search text.
@@ -34,6 +35,23 @@ export async function fetchProductsPage({ q = '', category = '', maxPrice = 0, m
   const { data, error, count } = await firstImage(query.range(from, from + pageSize - 1))
   if (error) throw error
   return { items: data.map(mapProduct), total: count || 0, page: Math.max(1, page), pageSize }
+}
+
+// The whole published catalogue (list columns + two photos per product), read in chunks of 1000 (the API's row cap).
+// The listing page, filters, search and suggestions all work on this one cached result, so every filter / sort /
+// keystroke is instant and needs no further request. Read-only: it uses the same table and policies as the queries above.
+const CHUNK = 1000, MAX_CHUNKS = 20
+export async function fetchCatalogue() {
+  const rows = []
+  for (let i = 0; i < MAX_CHUNKS; i++) {
+    const from = i * CHUNK
+    const { data, error } = await firstImage(supabase.from('products').select(listSelect()).eq('is_published', true)
+      .order('created_at', { ascending: false }).order('id').range(from, from + CHUNK - 1))
+    if (error) throw error
+    rows.push(...data)
+    if (data.length < CHUNK) break
+  }
+  return rows.map(mapProduct)
 }
 
 // Cart and wishlist only need the products they contain.

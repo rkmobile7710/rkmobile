@@ -1,11 +1,27 @@
+import { LOW_STOCK, BESTSELLER_MIN_SOLD, NEW_ARRIVAL_DAYS } from './constants.js'
+
 export const formatPrice = (n) => '₹' + Number(n).toLocaleString('en-IN')
 export const discountPct = (price, mrp) => (mrp > price ? Math.round(((mrp - price) / mrp) * 100) : 0)
+// Amount saved against the MRP (0 when there is no discount). Rounded to paise to avoid float noise.
+export const savingsAmount = (price, mrp) => (mrp > price ? Math.round((mrp - price) * 100) / 100 : 0)
 export const stockInfo = (stock) =>
   stock <= 0
     ? { label: 'Out of stock', cls: 'text-red-600' }
     : stock <= 5
     ? { label: `Only ${stock} left`, cls: 'text-orange-600' }
     : { label: 'In stock', cls: 'text-green-600' }
+
+// Badges a product has earned, most important first. Out-of-stock products get none (the card shows "Out of stock").
+// Derived only from real fields: stock, sold (sold_count) and createdAt (created_at).
+export function productBadges(p, now = Date.now()) {
+  if (!p || !(p.stock > 0)) return []
+  const out = []
+  if (p.stock <= LOW_STOCK) out.push({ key: 'limited', label: 'Limited Stock' })
+  if (p.sold >= BESTSELLER_MIN_SOLD) out.push({ key: 'bestseller', label: 'Bestseller' })
+  const born = p.createdAt ? new Date(p.createdAt).getTime() : NaN
+  if (Number.isFinite(born) && now - born >= 0 && now - born <= NEW_ARRIVAL_DAYS * 86_400_000) out.push({ key: 'new', label: 'New Arrival' })
+  return out
+}
 
 export const fmtDate = (d) => new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })
 

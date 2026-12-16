@@ -7,6 +7,7 @@ import { useAuth } from '../context/AuthContext.jsx'
 import { createBooking } from '../services/bookings.js'
 import { bookingMessage } from '../lib/whatsapp.js'
 import { friendlyError } from '../lib/errors.js'
+import Overlay from './Overlay.jsx'
 import { useQueryClient } from '@tanstack/react-query'
 
 // Saves the enquiry in Supabase (service_bookings) so the shop can see and manage it in /admin/bookings,
@@ -24,7 +25,6 @@ export default function BookingModal({ service, onClose }) {
   const set = (k, clean) => (e) => setF((x) => ({ ...x, [k]: clean ? clean(e.target.value) : e.target.value }))
 
   useEffect(() => { if (profile) setF((x) => ({ ...x, name: x.name || profile.full_name || '', phone: x.phone || profile.phone || '' })) }, [profile])
-  useEffect(() => { const h = (e) => e.key === 'Escape' && onClose(); window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h) }, [onClose])
 
   const submit = async (e) => {
     e.preventDefault()
@@ -44,8 +44,8 @@ export default function BookingModal({ service, onClose }) {
 
   const wa = done && waLink(done.message)
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/50 p-0 sm:items-center sm:p-4" onClick={onClose}>
-      <div role="dialog" aria-modal="true" aria-label="Book a service" onClick={(e) => e.stopPropagation()} className="max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-white p-5 sm:rounded-2xl">
+    <Overlay onClose={onClose}>
+      <div role="dialog" aria-modal="true" aria-label="Book a service" className="sheet-in max-h-[92vh] w-full max-w-md overflow-y-auto rounded-t-2xl bg-white p-5 sm:rounded-2xl">
         {done ? (
           <div className="space-y-4 text-center" data-testid="booking-done">
             <CheckCircle2 size={52} className="mx-auto text-green-600" />
@@ -93,6 +93,6 @@ export default function BookingModal({ service, onClose }) {
           </form>
         )}
       </div>
-    </div>
+    </Overlay>
   )
 }

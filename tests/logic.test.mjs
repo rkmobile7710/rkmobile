@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import { resolveCart, cartTotals, toOrderItems, round2 } from '../src/lib/cart.js'
 import { validateCheckout } from '../src/lib/validation.js'
 import { orderMessage, bookingMessage, productEnquiryMessage, orderEnquiryMessage, customerWaUrl } from '../src/lib/whatsapp.js'
-import { buildWhatsappUrl } from '../src/lib/utils.js'
+import { buildWhatsappUrl, productBadges, savingsAmount, discountPct } from '../src/lib/utils.js'
 import { availableMethods, getMethod, nextStepAfterOrder, PAYMENT_METHODS } from '../src/services/payments.js'
 
 const P = (id, price, mrp, stock) => ({ id, name: `Product ${id}`, price, mrp, stock })
@@ -104,4 +104,28 @@ test('nextStepAfterOrder: WhatsApp orders get a confirm link, others only an opt
   const c = nextStepAfterOrder('cod', order, { shopName: 'RK MOBILE', waLink })
   assert.equal(c.kind, 'none'); assert.ok(c.whatsappUrl)
   assert.equal(nextStepAfterOrder('whatsapp', order, { shopName: 'RK', waLink: () => null }).kind, 'none')
+})
+
+// ---- Phase 2: badges and savings are derived from real product fields only ----
+const DAY = 86_400_000, NOW_T = Date.parse('2026-12-05T12:00:00Z')
+const B = (o) => productBadges({ stock: 20, sold: 0, createdAt: new Date(NOW_T - 90 * DAY).toISOString(), ...o }, NOW_T).map((b) => b.key)
+
+test('productBadges: Bestseller needs sold_count >= 10', () => {
+  assert.deepEqual(B({ sold: 10 }), ['bestseller']); assert.deepEqual(B({ sold: 9 }), [])
+})
+test('productBadges: New Arrival only within 30 days (and never for future dates)', () => {
+  assert.deepEqual(B({ createdAt: new Date(NOW_T - 29 * DAY).toISOString() }), ['new'])
+  assert.deepEqual(B({ createdAt: new Date(NOW_T - 31 * DAY).toISOString() }), [])
+  assert.deepEqual(B({ createdAt: new Date(NOW_T + 3 * DAY).toISOString() }), [])
+  assert.deepEqual(B({ createdAt: undefined }), [])
+})
+test('productBadges: Limited Stock at 5 or fewer, none when out of stock, priority limited > bestseller > new', () => {
+  assert.deepEqual(B({ stock: 5 }), ['limited']); assert.deepEqual(B({ stock: 6 }), [])
+  assert.deepEqual(B({ stock: 0, sold: 50 }), [])
+  assert.deepEqual(B({ stock: 2, sold: 50, createdAt: new Date(NOW_T - DAY).toISOString() }), ['limited', 'bestseller', 'new'])
+  assert.deepEqual(productBadges(null), [])
+})
+test('savingsAmount / discountPct: zero without a real discount, no float noise', () => {
+  assert.equal(savingsAmount(309, 459), 150); assert.equal(savingsAmount(100, 100), 0); assert.equal(savingsAmount(120, 100), 0)
+  assert.equal(savingsAmount(199.99, 299.99), 100); assert.equal(discountPct(309, 459), 33); assert.equal(discountPct(100, 100), 0)
 })

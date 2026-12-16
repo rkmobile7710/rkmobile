@@ -26,7 +26,7 @@ export default function Layout() {
       <Toast />
       {wa && (
         <a href={wa} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
-          className="fixed bottom-4 right-4 z-30 rounded-full bg-green-500 p-3.5 text-white shadow-lg transition hover:scale-110">
+          className="wa-fab fixed bottom-4 right-4 z-30 rounded-full bg-green-500 p-3.5 text-white shadow-lg transition hover:scale-110">
           <MessageCircle />
         </a>
       )}
