@@ -2,6 +2,9 @@
 import { createContext, useContext, useState, useCallback, useEffect, useMemo } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import * as api from '../../services/admin.js'
+import { useAuth } from '../../context/AuthContext.jsx'
+import { readActivity, addActivity } from '../lib/activity.js'
+import { BOOKING_STATUS_LABEL } from '../../lib/constants.js'
 import { friendlyError } from '../../lib/errors.js'
 import { DEFAULT_SETTINGS } from '../../lib/utils.js'
 
@@ -10,6 +13,8 @@ export const useAdmin = () => useContext(Ctx)
 
 export function AdminProvider({ children }) {
   const qc = useQueryClient()
+  const userId = useAuth().user?.id
+  const [activity, setActivity] = useState(() => readActivity(userId))
   const [data, setData] = useState({ products: [], categories: [], orders: [], reviews: [], banners: [], bookings: [], settings: DEFAULT_SETTINGS, customers: 0 })
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
@@ -27,6 +32,7 @@ export function AdminProvider({ children }) {
     const list = keys.length ? keys : Object.keys(loaders)
     const results = await Promise.all(list.map((k) => loaders[k]().then((v) => [k, v])))
     setData((d) => ({ ...d, ...Object.fromEntries(results) }))
+    if (!keys.length) setLoadError('')
     qc.invalidateQueries()                    // storefront caches pick up admin changes immediately
   }, [loaders, qc])
 
@@ -37,32 +43,46 @@ export function AdminProvider({ children }) {
   }, [reload])
 
   // Runs an admin action; returns true on success, false (with an error toast) on failure.
-  const run = useCallback(async (fn, refresh) => {
-    try { await fn(); await reload(...refresh); return true }
+  // `done` describes the action for the dashboard's activity list; it is recorded only if the action itself succeeded.
+  const run = useCallback(async (fn, refresh, done) => {
+    try {
+      await fn()
+      if (done) setActivity((list) => addActivity(userId, list, done))
+      await reload(...refresh); return true
+    }
     catch (e) { notify(friendlyError(e), 'err'); return false }
-  }, [reload, notify])
+  }, [reload, notify, userId])
+
+  const find = (key, id) => data[key].find((x) => x.id === id)
+  const productName = (id) => find('products', id)?.name || 'a product'
+  const describeProduct = (p) => {
+    if (!p.id) return `Added product "${p.name}"`
+    const name = p.name || productName(p.id), fields = Object.keys(p).filter((k) => k !== 'id').join()
+    if (fields === 'stock') return `Set stock of "${name}" to ${p.stock}`
+    return `Updated product "${name}"`
+  }
 
   const value = {
-    ...data, loading, loadError, toast, notify, reload,
-    saveProduct: (p) => run(() => api.saveProduct(p, data.products.find((x) => x.id === p.id)), ['products']),
-    deleteProduct: (p) => run(() => api.deleteProduct(p), ['products']),
-    saveCategory: (c) => run(() => api.saveCategory(c, data.categories.find((x) => x.id === c.id)), ['categories']),
-    setCategoryVisible: (id, v) => run(() => api.setCategoryVisible(id, v), ['categories']),
+    ...data, loading, loadError, toast, notify, reload, activity,
+    saveProduct: (p) => run(() => api.saveProduct(p, find('products', p.id)), ['products'], describeProduct(p)),
+    deleteProduct: (p) => run(() => api.deleteProduct(p), ['products'], `Deleted product "${p.name}"`),
+    saveCategory: (c) => run(() => api.saveCategory(c, find('categories', c.id)), ['categories'], `${c.id ? 'Updated' : 'Added'} category "${c.name}"`),
+    setCategoryVisible: (id, v) => run(() => api.setCategoryVisible(id, v), ['categories'], `${v ? 'Showed' : 'Hid'} category "${find('categories', id)?.name || ''}"`),
     deleteCategory: async (c) => {
       if (data.products.some((p) => p.category === c.id)) { notify('Cannot delete: products still use this category', 'err'); return false }
-      return run(() => api.deleteCategory(c), ['categories'])
+      return run(() => api.deleteCategory(c), ['categories'], `Deleted category "${c.name}"`)
     },
-    setOrderStatus: (id, label) => run(() => api.setOrderStatus(id, label), ['orders', 'products']),   // stock may change
-    setOrderPaymentStatus: (id, s) => run(() => api.setOrderPaymentStatus(id, s), ['orders']),
-    adjustStock: (id, delta) => run(() => api.adjustStock(id, delta), ['products']),
-    setBookingStatus: (id, s) => run(() => api.setBookingStatus(id, s), ['bookings']),
-    deleteBooking: (id) => run(() => api.deleteBooking(id), ['bookings']),
-    setReviewStatus: (id, s) => run(() => api.setReviewStatus(id, s), ['reviews', 'products']),
-    deleteReview: (r) => run(() => api.deleteReview(r), ['reviews', 'products']),
-    saveBanner: (b) => run(() => api.saveBanner(b, data.banners.find((x) => x.id === b.id)), ['banners']),
-    setBannerVisible: (id, v) => run(() => api.setBannerVisible(id, v), ['banners']),
-    deleteBanner: (b) => run(() => api.deleteBanner(b), ['banners']),
-    saveSettings: (s) => run(() => api.saveSettings(s), ['settings']),
+    setOrderStatus: (id, label) => run(() => api.setOrderStatus(id, label), ['orders', 'products'], `Order ${find('orders', id)?.number || ''} marked ${label}`),   // stock may change
+    setOrderPaymentStatus: (id, s) => run(() => api.setOrderPaymentStatus(id, s), ['orders'], `Order ${find('orders', id)?.number || ''} payment marked ${s}`),
+    adjustStock: (id, delta) => run(() => api.adjustStock(id, delta), ['products'], `${delta > 0 ? 'Added' : 'Removed'} ${Math.abs(delta)} stock ${delta > 0 ? 'to' : 'from'} "${productName(id)}"`),
+    setBookingStatus: (id, s) => run(() => api.setBookingStatus(id, s), ['bookings'], `Booking ${find('bookings', id)?.ref || ''} marked ${BOOKING_STATUS_LABEL[s] || s}`),
+    deleteBooking: (id) => run(() => api.deleteBooking(id), ['bookings'], `Deleted booking ${find('bookings', id)?.ref || ''}`),
+    setReviewStatus: (id, s) => run(() => api.setReviewStatus(id, s), ['reviews', 'products'], `${s === 'hidden' ? 'Hid' : 'Approved'} a review of "${find('reviews', id)?.productName || 'a product'}"`),
+    deleteReview: (r) => run(() => api.deleteReview(r), ['reviews', 'products'], `Deleted a review of "${r.productName}"`),
+    saveBanner: (b) => run(() => api.saveBanner(b, find('banners', b.id)), ['banners'], `${b.id ? 'Updated' : 'Added'} banner "${b.title}"`),
+    setBannerVisible: (id, v) => run(() => api.setBannerVisible(id, v), ['banners'], `${v ? 'Showed' : 'Hid'} banner "${find('banners', id)?.title || ''}"`),
+    deleteBanner: (b) => run(() => api.deleteBanner(b), ['banners'], `Deleted banner "${b.title}"`),
+    saveSettings: (s) => run(() => api.saveSettings(s), ['settings'], 'Updated shop settings'),
   }
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }

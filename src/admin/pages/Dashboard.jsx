@@ -1,75 +1,69 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { Package, ShoppingBag, Clock, Users, IndianRupee, AlertTriangle, Plus, Boxes, Image, CheckCircle2, CalendarCheck } from 'lucide-react'
+import { Package, ShoppingBag, Clock, Users, IndianRupee, AlertTriangle, Plus, Boxes, Image, CheckCircle2, CalendarCheck, Star, RefreshCw } from 'lucide-react'
 import { useAdmin } from '../context/AdminContext.jsx'
-import { PageHeader, Card, StatusBadge, Empty } from '../components/ui.jsx'
-import { LOW_STOCK } from '../../lib/constants.js'
+import { PageHeader } from '../components/ui.jsx'
+import { StatCard } from '../components/dashboard/parts.jsx'
+import { SalesChart, OrdersChart } from '../components/dashboard/Charts.jsx'
+import { TopSelling, LowStock, RecentOrders, RecentActivity } from '../components/dashboard/Lists.jsx'
+import { LOAD_LIMIT, revenueSummary, lowStockList, averageRating } from '../lib/stats.js'
+import { friendlyError } from '../../lib/errors.js'
 import { formatPrice } from '../../lib/utils.js'
 
-const dayKey = (d) => new Date(d).toLocaleDateString('en-CA')       // YYYY-MM-DD in the viewer's timezone
-
-function lastSevenDays(orders) {
-  const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); return d })
-  const totals = {}
-  orders.filter((o) => o.status !== 'Cancelled').forEach((o) => { const k = dayKey(o.date); totals[k] = (totals[k] || 0) + o.total })
-  return days.map((d) => ({ d: d.toLocaleDateString('en-IN', { weekday: 'short' }), v: totals[dayKey(d)] || 0 }))
-}
-
 export default function Dashboard() {
-  const { products, orders, customers, bookings } = useAdmin()
-  const revenue = orders.filter((o) => o.status !== 'Cancelled').reduce((s, o) => s + o.total, 0)
-  const low = products.filter((p) => p.stock <= LOW_STOCK).sort((a, b) => a.stock - b.stock)
-  const best = [...products].filter((p) => p.sold > 0).sort((a, b) => b.sold - a.sold).slice(0, 5)
-  const weekly = lastSevenDays(orders)
-  const max = Math.max(1, ...weekly.map((w) => w.v))
+  const { products, orders, reviews, customers, bookings, activity, loadError, reload, notify } = useAdmin()
+  const [busy, setBusy] = useState(false)
+  const refresh = async () => {
+    setBusy(true)
+    try { await reload() } catch (e) { notify(friendlyError(e), 'err') }
+    setBusy(false)
+  }
+  const refreshButton = <button className="btn btn-outline" onClick={refresh} disabled={busy}><RefreshCw size={16} className={busy ? 'animate-spin' : ''} /> {loadError ? 'Try again' : 'Refresh'}</button>
+
+  // Data did not load: show no numbers at all rather than zeros that look real.
+  if (loadError) return <PageHeader title="Dashboard" subtitle="Figures are hidden until the data loads.">{refreshButton}</PageHeader>
+
+  const revenue = revenueSummary(orders)
+  const low = lowStockList(products)
+  const out = low.filter((p) => p.stock === 0).length
+  const pending = orders.filter((o) => o.statusValue === 'pending').length
+  const rating = averageRating(reviews)
+  const capped = orders.length >= LOAD_LIMIT
+  const published = products.filter((p) => p.published).length
   const stats = [
-    ['Total Products', products.length, Package, 'bg-blue-100 text-blue-700'], ['Total Orders', orders.length, ShoppingBag, 'bg-indigo-100 text-indigo-700'],
-    ['Pending Orders', orders.filter((o) => o.status === 'Pending').length, Clock, 'bg-amber-100 text-amber-700'],
-    ['Completed Orders', orders.filter((o) => o.status === 'Delivered').length, CheckCircle2, 'bg-emerald-100 text-emerald-700'],
-    ['Total Customers', customers, Users, 'bg-teal-100 text-teal-700'], ['New Bookings', bookings.filter((b) => b.status === 'new').length, CalendarCheck, 'bg-purple-100 text-purple-700'],
-    ['Revenue', formatPrice(revenue), IndianRupee, 'bg-green-100 text-green-700'], ['Low Stock', low.length, AlertTriangle, 'bg-red-100 text-red-700'],
+    { label: 'Total Products', value: products.length, hint: `${published} published`, icon: Package, tone: 'bg-blue-100 text-blue-700', to: '/admin/products' },
+    { label: 'Total Orders', value: capped ? `${LOAD_LIMIT}+` : orders.length, hint: capped ? `Showing the latest ${LOAD_LIMIT}` : 'All time', icon: ShoppingBag, tone: 'bg-indigo-100 text-indigo-700', to: '/admin/orders' },
+    { label: 'Pending Orders', value: pending, hint: pending ? 'Waiting for confirmation' : 'Nothing waiting', icon: Clock, tone: 'bg-amber-100 text-amber-700', to: '/admin/orders' },
+    { label: 'Total Revenue', value: revenue.count ? formatPrice(revenue.total) : '—',
+      hint: revenue.count ? `${formatPrice(revenue.paid)} marked paid${capped ? ` · latest ${LOAD_LIMIT} orders` : ''}` : 'No sales data yet', icon: IndianRupee, tone: 'bg-emerald-100 text-emerald-700', to: '/admin/orders' },
+    { label: 'Low Stock Products', value: low.length, hint: out ? `${out} out of stock` : 'None out of stock', icon: AlertTriangle, tone: 'bg-red-100 text-red-700', to: '/admin/inventory' },
+    { label: 'Total Reviews', value: reviews.length >= LOAD_LIMIT ? `${LOAD_LIMIT}+` : reviews.length, hint: rating ? `${rating.toFixed(1)} ★ average rating` : 'No ratings yet', icon: Star, tone: 'bg-yellow-100 text-yellow-700', to: '/admin/reviews' },
+  ]
+  const more = [
+    ['Completed orders', orders.filter((o) => o.statusValue === 'delivered').length, CheckCircle2, '/admin/orders'],
+    ['Customers', customers, Users, null],
+    ['New bookings', bookings.filter((b) => b.status === 'new').length, CalendarCheck, '/admin/bookings'],
   ]
   return (
-    <>
-      <PageHeader title="Dashboard" subtitle="Overview of your shop. Revenue counts all orders that are not cancelled." />
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 xl:grid-cols-8">
-        {stats.map(([l, v, I, c]) => (<Card key={l}><span className={`flex h-9 w-9 items-center justify-center rounded-lg ${c}`}><I size={18} /></span><p className="mt-3 text-xl font-bold text-navy">{v}</p><p className="text-xs text-slate-500">{l}</p></Card>))}
-      </div>
-      <div className="mt-5 flex flex-wrap gap-2">
+    <div className="page-in space-y-5">
+      <PageHeader title="Dashboard" subtitle="Overview of your shop. Revenue is the value of orders that are not cancelled or refunded.">
+        {refreshButton}
         <Link to="/admin/products?new=1" className="btn btn-primary"><Plus size={16} /> Add Product</Link>
-        <Link to="/admin/orders" className="btn btn-outline"><ShoppingBag size={16} /> View Orders</Link>
-        <Link to="/admin/inventory" className="btn btn-outline"><Boxes size={16} /> Update Stock</Link>
-        <Link to="/admin/bookings" className="btn btn-outline"><CalendarCheck size={16} /> Bookings</Link>
-        <Link to="/admin/banners" className="btn btn-outline"><Image size={16} /> Banners</Link>
+      </PageHeader>
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6">{stats.map((s) => <StatCard key={s.label} {...s} />)}</div>
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-slate-200/70 bg-white px-4 py-3 text-sm shadow-card">
+        {more.map(([l, v, Icon, to]) => {
+          const body = <><Icon size={16} className="text-slate-400" /><span className="text-slate-500">{l}</span><b className="text-navy">{v}</b></>
+          return to ? <Link key={l} to={to} className="flex items-center gap-2 hover:underline">{body}</Link> : <span key={l} className="flex items-center gap-2">{body}</span>
+        })}
+        <span className="flex flex-wrap gap-4 font-semibold text-brand lg:ml-auto">
+          <Link to="/admin/inventory" className="flex items-center gap-1.5 hover:underline"><Boxes size={15} /> Update stock</Link>
+          <Link to="/admin/banners" className="flex items-center gap-1.5 hover:underline"><Image size={15} /> Banners</Link>
+        </span>
       </div>
-      <div className="mt-5 grid gap-5 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <h2 className="mb-4 font-bold text-navy">Sales Overview (last 7 days)</h2>
-          <div className="flex h-44 items-end gap-3" role="img" aria-label="Bar chart of sales for the last 7 days">
-            {weekly.map((w, i) => (<div key={i} className="flex h-full flex-1 flex-col items-center justify-end gap-1"><span className="text-[10px] text-slate-500">{w.v ? `₹${w.v >= 1000 ? (w.v / 1000).toFixed(1) + 'k' : w.v}` : ''}</span>
-              <div className="w-full rounded-t bg-brand" style={{ height: `${Math.max((w.v / max) * 100, w.v ? 3 : 0.5)}%`, opacity: w.v ? 1 : 0.2 }} /><span className="text-xs text-slate-500">{w.d}</span></div>))}
-          </div>
-        </Card>
-        <Card>
-          <h2 className="mb-3 font-bold text-navy">Low Stock Alerts</h2>
-          {!low.length ? <p className="text-sm text-slate-500">{products.length ? 'All products are well stocked.' : 'No products yet.'}</p> : (
-            <ul className="space-y-2 text-sm">{low.slice(0, 6).map((p) => <li key={p.id} className="flex justify-between gap-2"><span className="truncate">{p.name}</span><span className={`font-semibold ${p.stock === 0 ? 'text-red-600' : 'text-orange-600'}`}>{p.stock === 0 ? 'Out' : p.stock}</span></li>)}</ul>)}
-        </Card>
-      </div>
-      <div className="mt-5 grid gap-5 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <div className="mb-3 flex justify-between"><h2 className="font-bold text-navy">Recent Orders</h2><Link to="/admin/orders" className="text-sm font-semibold text-brand">View all</Link></div>
-          {!orders.length ? <Empty text="No orders yet." /> : (
-            <div className="overflow-x-auto"><table className="w-full min-w-[480px] text-sm"><tbody>
-              {orders.slice(0, 5).map((o) => (
-                <tr key={o.id} className="border-t"><td className="py-2 font-medium">{o.number}</td><td>{o.customer}</td><td>{formatPrice(o.total)}</td><td><StatusBadge s={o.status} /></td></tr>))}
-            </tbody></table></div>)}
-        </Card>
-        <Card>
-          <h2 className="mb-3 font-bold text-navy">Best Selling Products</h2>
-          {!best.length ? <p className="text-sm text-slate-500">Sales will show here once orders are confirmed.</p> : (
-            <ol className="space-y-2 text-sm">{best.map((p) => <li key={p.id} className="flex justify-between gap-2"><span className="truncate">{p.name}</span><span className="font-semibold text-navy">{p.sold} sold</span></li>)}</ol>)}
-        </Card>
-      </div>
-    </>
+      <div className="grid gap-5 xl:grid-cols-3"><SalesChart orders={orders} className="xl:col-span-2" /><OrdersChart orders={orders} /></div>
+      <div className="grid gap-5 xl:grid-cols-3"><RecentOrders orders={orders} className="xl:col-span-2" /><RecentActivity activity={activity} /></div>
+      <div className="grid gap-5 lg:grid-cols-2"><TopSelling products={products} /><LowStock products={products} /></div>
+    </div>
   )
 }

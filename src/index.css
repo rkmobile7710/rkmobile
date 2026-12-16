@@ -72,3 +72,8 @@ html { scroll-behavior: smooth; }
 .snap-row { scroll-snap-type: x proximity; }
 .snap-row > * { scroll-snap-align: start; }
 @media (prefers-reduced-motion: reduce) { .chip-in, .results-in { animation: none; } }
+
+/* ---- Phase 4A: admin shell ---- */
+.drawer-in { animation: drawer-in .22s ease-out; }
+@keyframes drawer-in { from { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) { .drawer-in { animation: none; } }
