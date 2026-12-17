@@ -58,19 +58,19 @@ function ProductCard({ product: p, layout = 'grid' }) {
           <p className="truncate text-[11px] font-semibold uppercase tracking-wider text-brand">{p.categoryName || p.brand || '\u00A0'}</p>
           <Link to={to} className={`mt-0.5 line-clamp-2 font-semibold leading-snug text-navy transition-colors hover:text-brand ${row ? 'text-sm sm:text-base' : 'min-h-[2.5rem] text-sm'}`}>{p.name}</Link>
           <div className="mt-1.5 flex h-5 items-center gap-1.5 text-xs text-slate-500">
-            {p.reviews > 0 ? <><Stars rating={p.rating} size={13} /><span className="font-semibold text-slate-700">{p.rating.toFixed(1)}</span><span>({p.reviews})</span></> : <span className="text-slate-400">No reviews yet</span>}
+            {p.reviews > 0 ? <><Stars rating={p.rating} size={13} /><span className="font-semibold text-slate-700">{p.rating.toFixed(1)}</span><span>({p.reviews})</span></> : <span className="text-slate-500">No reviews yet</span>}
           </div>
           <div className="mt-1.5 flex items-baseline gap-x-2">
             <span className="text-lg font-extrabold text-navy">{formatPrice(p.price)}</span>
-            {off > 0 && <span className="text-xs text-slate-400 line-through">{formatPrice(p.mrp)}</span>}
+            {off > 0 && <span className="text-xs text-slate-500 line-through">{formatPrice(p.mrp)}</span>}
           </div>
-          <div className="mt-1 flex min-h-[1.5rem] items-center justify-between gap-2">
+          <div className="mt-1 flex min-h-[1.5rem] flex-wrap items-center justify-between gap-x-2 gap-y-1">
             <StockStatus stock={p.stock} />
             {off > 0 && <span className="shrink-0 rounded-md bg-green-50 px-1.5 py-0.5 text-[11px] font-bold text-green-700" data-testid="card-off">{off}% off</span>}
           </div>
           <div className={`mt-auto pt-3 ${row ? 'sm:max-w-[220px]' : ''}`}>
             <button type="button" disabled={out} data-testid="card-add" onClick={() => add(1)} aria-label={`Add to Cart: ${p.name}`}
-              className={`btn w-full ${done ? '!bg-green-600 !text-white' : 'btn-accent'} ${out ? '!bg-slate-200 !text-slate-500' : ''}`}>
+              className={`btn w-full whitespace-nowrap !px-2 sm:!px-4 ${done ? '!bg-green-700 !text-white' : 'btn-accent'} ${out ? '!bg-slate-200 !text-slate-500' : ''}`}>
               {out ? 'Out of Stock' : done ? <><Check size={16} /> Added</> : <><ShoppingCart size={16} /> Add to Cart</>}
             </button>
           </div>

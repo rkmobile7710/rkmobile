@@ -25,10 +25,10 @@ export const SkeletonGrid = ({ n = 8, cols = 'lg:grid-cols-4', view = 'grid' }) 
     {Array.from({ length: n }).map((_, i) => <ProductSkeleton key={i} />)}
   </div>
 )
-export const EmptyState = ({ title = 'Nothing found', text, action }) => (
+export const EmptyState = ({ title = 'Nothing found', text, action, as: Heading = 'h3' }) => (
   <div className="flex flex-col items-center rounded-xl bg-white px-6 py-14 text-center shadow-card">
-    <PackageSearch size={44} className="text-slate-400" />
-    <h3 className="mt-3 text-lg font-semibold text-navy">{title}</h3>
+    <PackageSearch size={44} className="text-slate-500" />
+    <Heading className="mt-3 text-lg font-semibold text-navy">{title}</Heading>
     {text && <p className="mt-1 max-w-sm text-sm text-slate-500">{text}</p>}
     {action && <div className="mt-4">{action}</div>}
   </div>

@@ -27,7 +27,7 @@ function Progress({ status }) {
     <ol aria-label="Order progress" className="no-scrollbar flex gap-1 overflow-x-auto pb-1">
       {FLOW.map((s, i) => (
         <li key={s} aria-current={i === at ? 'step' : undefined} className="flex min-w-[78px] flex-1 flex-col items-center text-center">
-          <span className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${i < at ? 'bg-green-500 text-white' : i === at ? 'bg-brand text-white ring-4 ring-blue-100' : 'bg-slate-200 text-slate-500'}`}>{i < at ? <Check size={14} /> : i + 1}</span>
+          <span className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${i < at ? 'bg-green-700 text-white' : i === at ? 'bg-brand text-white ring-4 ring-blue-100' : 'bg-slate-200 text-slate-500'}`}>{i < at ? <Check size={14} /> : i + 1}</span>
           <span className={`mt-1 text-[11px] leading-tight ${i === at ? 'font-bold text-navy' : 'text-slate-500'}`}>{s}</span>
         </li>))}
     </ol>
@@ -63,12 +63,12 @@ function Detail({ order, onClose }) {
             <div className="flex items-center gap-3"><Avatar name={order.customer} className="h-10 w-10" /><div className="min-w-0"><p className="truncate font-semibold text-navy">{order.customer}</p><a className="text-brand" href={`tel:+91${order.phone}`}>{order.phone}</a></div></div>
             <div className="mt-3 flex flex-wrap gap-2">
               <a className="btn btn-outline !px-3 !py-1.5" href={`tel:+91${order.phone}`}><Phone size={14} /> Call</a>
-              {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="btn !px-3 !py-1.5 bg-green-500 text-white hover:bg-green-600"><MessageCircle size={14} /> WhatsApp</a>}
+              {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="btn !px-3 !py-1.5 bg-green-700 text-white hover:bg-green-800"><MessageCircle size={14} /> WhatsApp</a>}
             </div>
           </div>
           <div className={box}>
             <p className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">{order.isPickup ? 'Pickup' : 'Delivery'} and payment</p>
-            <p className="flex gap-1.5"><MapPin size={15} className="mt-0.5 shrink-0 text-slate-400" /><span>{order.address}</span></p>
+            <p className="flex gap-1.5"><MapPin size={15} className="mt-0.5 shrink-0 text-slate-500" /><span>{order.address}</span></p>
             <p className="mt-2 font-medium">{order.payment}</p>
             <label className="mt-2 flex items-center gap-2 text-slate-500">Payment status
               <select aria-label="Payment status" className="input !w-auto !py-1.5" value={order.paymentStatus} onChange={async (e) => { if (await setOrderPaymentStatus(order.id, e.target.value)) notify(`Payment marked ${e.target.value}`) }}>
@@ -101,7 +101,7 @@ export default function Orders() {
   return (
     <>
       <PageHeader title="Orders" subtitle={`${orders.length} orders`} />
-      <SummaryStrip items={[['All orders', orders.length], ['Pending', n('Pending'), 'text-amber-600'], ['Delivered', n('Delivered'), 'text-green-700'], ['Cancelled', n('Cancelled'), 'text-red-600']]} />
+      <SummaryStrip items={[['All orders', orders.length], ['Pending', n('Pending'), 'text-amber-700'], ['Delivered', n('Delivered'), 'text-green-700'], ['Cancelled', n('Cancelled'), 'text-red-600']]} />
       <FilterTabs label="Filter by status" value={st} onChange={setSt} items={[['', 'All', orders.length], ...ORDER_STATUSES.map((s) => [s, s, n(s)])]} />
       <div className="mb-4 flex flex-wrap gap-3">
         <SearchInput label="Search orders" placeholder="Order ID, customer, phone…" value={q} onChange={setQ} />

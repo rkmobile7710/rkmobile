@@ -54,7 +54,7 @@ export function ConfirmDialog({ title, text, details, confirmText = 'Delete', on
         <button type="button" className={`btn text-white ${danger ? 'bg-red-600 hover:bg-red-700' : 'bg-amber-600 hover:bg-amber-700'}`} onClick={go} disabled={busy}><Busy on={busy} busyText="Working…">{confirmText}</Busy></button>
       </>}>
       <div className="flex gap-3">
-        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${danger ? 'bg-red-50 text-red-600' : 'bg-amber-50 text-amber-600'}`}><AlertTriangle size={20} /></span>
+        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${danger ? 'bg-red-50 text-red-600' : 'bg-amber-50 text-amber-700'}`}><AlertTriangle size={20} /></span>
         <div className="min-w-0 text-sm text-slate-600"><p>{text}</p>{details}</div>
       </div>
     </Modal>
@@ -127,7 +127,7 @@ export const Td = ({ children, className = '' }) => <td className={`border-t bor
 
 export const Empty = ({ text, icon: Icon = Inbox, action }) => (
   <div className="rounded-xl bg-white p-10 text-center shadow-card">
-    <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400"><Icon size={22} /></span>
+    <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-500"><Icon size={22} /></span>
     <p className="mx-auto mt-3 max-w-sm text-sm text-slate-500">{text}</p>
     {action && <div className="mt-4">{action}</div>}
   </div>
@@ -143,9 +143,9 @@ export const TableSkeleton = ({ rows = 6 }) => (
 
 export const SearchInput = ({ label, value, onChange, placeholder }) => (
   <div className="relative min-w-[200px] flex-1">
-    <Search size={16} className="pointer-events-none absolute left-3 top-3 text-slate-400" />
+    <Search size={16} className="pointer-events-none absolute left-3 top-3 text-slate-500" />
     <input type="search" aria-label={label} placeholder={placeholder} className="input !pl-9 !pr-9" value={value} onChange={(e) => onChange(e.target.value)} />
-    {value && <button type="button" aria-label="Clear search" className="absolute right-2 top-2 rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-navy" onClick={() => onChange('')}><X size={16} /></button>}
+    {value && <button type="button" aria-label="Clear search" className="absolute right-2 top-2 rounded p-1 text-slate-500 hover:bg-slate-100 hover:text-navy" onClick={() => onChange('')}><X size={16} /></button>}
   </div>
 )
 
@@ -155,7 +155,7 @@ export const FilterTabs = ({ label, items, value, onChange }) => (
     {items.map(([v, l, n]) => (
       <button key={v || 'all'} type="button" aria-pressed={value === v} onClick={() => onChange(v)}
         className={`flex shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition ${value === v ? 'border-brand bg-brand text-white' : 'border-slate-200 bg-white text-slate-600 hover:border-brand hover:text-brand'}`}>
-        {l}{n !== undefined && <span className={`rounded-full px-1.5 text-[11px] ${value === v ? 'bg-white/25' : 'bg-slate-100 text-slate-500'}`}>{n}</span>}
+        {l}{n !== undefined && <span className={`rounded-full px-1.5 text-[11px] ${value === v ? 'bg-black/20' : 'bg-slate-100 text-slate-600'}`}>{n}</span>}
       </button>))}
   </div>
 )

@@ -67,7 +67,7 @@ function ProductForm({ initial, onClose }) {
             <div key={i} className="mb-2 flex gap-2">
               <input aria-label="Spec name" placeholder="e.g. Battery" className="input" value={s.k} onChange={(e) => setSpec(i, 'k', e.target.value)} />
               <input aria-label="Spec value" placeholder="e.g. 5000 mAh" className="input" value={s.v} onChange={(e) => setSpec(i, 'v', e.target.value)} />
-              <button type="button" aria-label="Remove spec" className="rounded-lg px-2 text-slate-400 hover:bg-red-50 hover:text-red-500" onClick={() => setF({ ...f, specList: f.specList.filter((_, n) => n !== i) })}><X size={16} /></button>
+              <button type="button" aria-label="Remove spec" className="rounded-lg px-2 text-slate-500 hover:bg-red-50 hover:text-red-500" onClick={() => setF({ ...f, specList: f.specList.filter((_, n) => n !== i) })}><X size={16} /></button>
             </div>))}
           <button type="button" className="text-sm font-semibold text-brand hover:underline" onClick={() => setF({ ...f, specList: [...f.specList, { k: '', v: '' }] })}>+ Add specification</button>
         </Section>
@@ -122,9 +122,9 @@ export default function Products() {
             <tr key={p.id} className="transition hover:bg-slate-50/70">
               <Td><div className="flex items-center gap-3"><ImageBox src={p.images[0]?.url} alt="" icon={p.icon} tone={p.tone} size={20} className="h-12 w-12 shrink-0 rounded-lg ring-1 ring-slate-200" />
                 <div className="min-w-0 text-left"><p className="line-clamp-2 font-semibold text-navy">{p.name}</p>
-                  <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-slate-500">{p.sku}{p.brand && <span>· {p.brand}</span>}{p.featured && <span className="inline-flex items-center gap-0.5 font-medium text-amber-600"><Star size={11} className="fill-current" />Featured</span>}</p></div></div></Td>
+                  <p className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-slate-500">{p.sku}{p.brand && <span>· {p.brand}</span>}{p.featured && <span className="inline-flex items-center gap-0.5 font-medium text-amber-700"><Star size={11} className="fill-current" />Featured</span>}</p></div></div></Td>
               <Td>{p.categoryName || categories.find((c) => c.id === p.category)?.name || '—'}</Td>
-              <Td><span className="font-semibold">{formatPrice(p.price)}</span> {p.mrp > p.price && <><span className="text-xs text-slate-400 line-through">{formatPrice(p.mrp)}</span> <Pill tone="green">{discountPct(p.price, p.mrp)}% off</Pill></>}</Td>
+              <Td><span className="font-semibold">{formatPrice(p.price)}</span> {p.mrp > p.price && <><span className="text-xs text-slate-500 line-through">{formatPrice(p.mrp)}</span> <Pill tone="green">{discountPct(p.price, p.mrp)}% off</Pill></>}</Td>
               <Td><div className="flex flex-col items-end gap-1 md:items-start"><span className={`font-semibold ${p.stock <= LOW_STOCK ? 'text-orange-600' : ''}`}>{p.stock}</span><StockPill stock={p.stock} /></div></Td>
               <Td><div className="flex items-center gap-2"><Toggle label={`Publish ${p.name}`} checked={p.published} onChange={async (v) => { if (await saveProduct({ id: p.id, published: v })) notify(v ? 'Product published' : 'Product unpublished') }} />
                 <span className="hidden text-xs font-medium text-slate-500 lg:inline">{p.published ? 'Live' : 'Draft'}</span></div></Td>

@@ -12,7 +12,7 @@ export default function SectionHeader({ title, subtitle, to, linkText = 'View al
         </div>
       </div>
       {to && (
-        <Link to={to} className={`group inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold transition ${light ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-brand/10 text-brand hover:bg-brand hover:text-white'}`}>
+        <Link to={to} className={`group inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold transition ${light ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-brand/10 text-blue-700 hover:bg-brand hover:text-white'}`}>
           {linkText} <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
         </Link>
       )}

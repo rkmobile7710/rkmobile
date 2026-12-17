@@ -75,7 +75,12 @@ const hero = (p) => p.locator('section[aria-roledescription="carousel"] h1')
   await p.getByRole('button', { name: 'Dismiss announcements' }).click(); ok((await p.getByRole('region', { name: 'Announcements' }).count()) === 0, 'desktop: announcement dismisses')
   // gallery & sections present
   for (const id of ['categories', 'featured', 'new-arrivals', 'repair-services', 'why-us']) ok(await p.locator('#' + id).count() === 1, 'desktop: section #' + id)
-  if (await p.locator('#gallery').count()) { await p.locator('#gallery button').first().click(); ok(await p.getByRole('dialog', { name: 'Photo viewer' }).isVisible(), 'desktop: gallery lightbox opens'); await p.keyboard.press('Escape') } else passes.push('desktop: gallery hidden (not enough real images in mock)')
+  // Phase 5A: the gallery has tabs; a real photo opens the viewer, and without photos every tile is a clearly labelled placeholder
+  if (await p.locator('#gallery').count()) {
+    const photo = p.locator('#gallery [data-testid="gallery-photo"]').first()
+    if (await photo.count()) { await photo.click(); ok(await p.getByRole('dialog', { name: 'Photo viewer' }).isVisible(), 'desktop: gallery lightbox opens'); await p.keyboard.press('Escape') }
+    else { const ph = p.locator('#gallery [data-testid="gallery-placeholder"]'); ok((await ph.count()) > 0 && /Placeholder/.test(await ph.first().innerText()) && /Photo coming soon/.test(await ph.first().innerText()), 'desktop: gallery shows clearly marked placeholders when there are no photos') }
+  } else passes.push('desktop: gallery section absent')
   // repair Book Now
   await p.locator('#repair-services button:has-text("Book Now")').first().click(); await p.waitForTimeout(400)
   ok(await p.locator('[role="dialog"], .sheet-in').count() > 0, 'desktop: repair Book Now opens booking modal')

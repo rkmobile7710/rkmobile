@@ -6,10 +6,10 @@ export const discountPct = (price, mrp) => (mrp > price ? Math.round(((mrp - pri
 export const savingsAmount = (price, mrp) => (mrp > price ? Math.round((mrp - price) * 100) / 100 : 0)
 export const stockInfo = (stock) =>
   stock <= 0
-    ? { label: 'Out of stock', cls: 'text-red-600' }
+    ? { label: 'Out of stock', cls: 'text-red-700' }
     : stock <= 5
-    ? { label: `Only ${stock} left`, cls: 'text-orange-600' }
-    : { label: 'In stock', cls: 'text-green-600' }
+    ? { label: `Only ${stock} left`, cls: 'text-orange-700' }
+    : { label: 'In stock', cls: 'text-green-700' }
 
 // Badges a product has earned, most important first. Out-of-stock products get none (the card shows "Out of stock").
 // Derived only from real fields: stock, sold (sold_count) and createdAt (created_at).
@@ -37,3 +37,8 @@ export const buildWhatsappUrl = (number, text = '') => {
   const num = String(number || '').replace(/\D/g, '')
   return num ? `https://wa.me/${num}?text=${encodeURIComponent(text)}` : null
 }
+
+// Only http(s) links are ever rendered as links (the map link comes from Shop Settings). Returns the cleaned URL or null.
+export const safeHttpUrl = (u) => { try { const x = new URL(String(u || '').trim()); return /^https?:$/.test(x.protocol) ? x.href : null } catch { return null } }
+// A WhatsApp number is only offered when it looks like a real one (10 to 15 digits, country code included).
+export const isValidWhatsapp = (n) => /^\d{10,15}$/.test(String(n || '').replace(/\D/g, ''))

@@ -19,7 +19,7 @@ function Opt({ type, name, checked, disabled, onChange, label, count, roomy }) {
     <label className={`flex items-center gap-2.5 rounded-lg px-1.5 text-sm transition-colors ${roomy ? 'min-h-[44px]' : 'min-h-[34px]'} ${disabled ? 'cursor-not-allowed opacity-45' : 'cursor-pointer hover:bg-slate-50'}`}>
       <input type={type} name={name} checked={checked} disabled={disabled} onChange={onChange} className="h-4 w-4 shrink-0 accent-brand" />
       <span className={`min-w-0 flex-1 truncate ${checked ? 'font-semibold text-navy' : 'text-slate-700'}`}>{label}</span>
-      {count != null && <span className="text-xs tabular-nums text-slate-400">{count}</span>}
+      {count != null && <span className="text-xs tabular-nums text-slate-500">{count}</span>}
     </label>
   )
 }
@@ -49,13 +49,13 @@ function PriceFilter({ min, max, lo, hi, onChange, debounce, roomy, idp }) {
     <div>
       <div className="flex items-center gap-2">
         <div className="relative min-w-0 flex-1">
-          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400" aria-hidden="true">₹</span>
+          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-500" aria-hidden="true">₹</span>
           <input id={`${idp}-min`} aria-label="Minimum price in rupees" inputMode="numeric" autoComplete="off" placeholder={`Min ${lo || 0}`} className={field}
             value={a} onChange={(e) => edit(digits(e.target.value), b)} onBlur={() => push(a, b, true)} onKeyDown={key} />
         </div>
-        <span className="text-slate-400" aria-hidden="true">–</span>
+        <span className="text-slate-500" aria-hidden="true">–</span>
         <div className="relative min-w-0 flex-1">
-          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-400" aria-hidden="true">₹</span>
+          <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-slate-500" aria-hidden="true">₹</span>
           <input id={`${idp}-max`} aria-label="Maximum price in rupees" inputMode="numeric" autoComplete="off" placeholder={`Max ${hi || 0}`} className={field}
             value={b} onChange={(e) => edit(a, digits(e.target.value))} onBlur={() => push(a, b, true)} onKeyDown={key} />
         </div>

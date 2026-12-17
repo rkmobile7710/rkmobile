@@ -97,8 +97,8 @@ export default function Products() {
         <div className="relative flex items-center justify-between gap-4">
           <div className="min-w-0">
             <nav aria-label="Breadcrumb" className="mb-2 flex flex-wrap items-center gap-1 text-xs text-white/60">
-              <Link to="/" className="hover:text-white">Home</Link><ChevronRight size={12} aria-hidden="true" />
-              {category || filters.q ? <><Link to="/products" className="hover:text-white">Products</Link><ChevronRight size={12} aria-hidden="true" /><span className="truncate text-white/90" aria-current="page">{filters.q ? 'Search' : catName}</span></> : <span className="text-white/90" aria-current="page">Products</span>}
+              <Link to="/" className="-my-1.5 py-1.5 hover:text-white">Home</Link><ChevronRight size={12} aria-hidden="true" />
+              {category || filters.q ? <><Link to="/products" className="-my-1.5 py-1.5 hover:text-white">Products</Link><ChevronRight size={12} aria-hidden="true" /><span className="truncate text-white/90" aria-current="page">{filters.q ? 'Search' : catName}</span></> : <span className="text-white/90" aria-current="page">Products</span>}
             </nav>
             <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{heading}</h1>
             <p className="mt-1.5 text-sm text-white/70">
@@ -127,7 +127,7 @@ export default function Products() {
               return (
                 <li key={c.id} className="shrink-0">
                   {dead ? <span className={cls} aria-disabled="true">{c.name}</span>
-                    : <Link to={hrefFor(c.slug)} replace aria-current={on ? 'true' : undefined} className={cls}>{c.name}{!loading && <span className={`text-xs ${on ? 'text-white/80' : 'text-slate-400'}`}>{n}</span>}</Link>}
+                    : <Link to={hrefFor(c.slug)} replace aria-current={on ? 'true' : undefined} className={cls}>{c.name}{!loading && <span className={`text-xs ${on ? 'text-white' : 'text-slate-500'}`}>{n}</span>}</Link>}
                 </li>
               )
             })}

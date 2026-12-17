@@ -22,7 +22,7 @@ export default function Footer() {
           <h4 className="mb-3 font-semibold text-white">Quick Links</h4>
           <ul className="space-y-2 text-sm">
             {[['/', 'Home'], ['/products', 'All Products'], ['/categories', 'Categories'], ['/services', 'Services'], ['/contact', 'Contact']].map(([to, l]) => (
-              <li key={to}><Link className="hover:text-accent" to={to}>{l}</Link></li>))}
+              <li key={to}><Link className="inline-block py-1 hover:text-accent" to={to}>{l}</Link></li>))}
           </ul>
         </div>
         <div>
@@ -36,7 +36,7 @@ export default function Footer() {
           <p className="flex gap-2"><MapPin size={16} className="mt-0.5 shrink-0" />{s.address}</p>
           <p className="flex gap-2"><Clock size={16} className="shrink-0" />{s.hours}</p>
           <p className="flex gap-2"><User size={16} className="shrink-0" />{s.ownerName}</p>
-          {s.phone && <p className="flex gap-2"><Phone size={16} className="shrink-0" /><a href={`tel:+91${s.phone}`} className="hover:text-accent">{s.phone}</a></p>}
+          {s.phone && <p className="flex gap-2"><Phone size={16} className="shrink-0" /><a href={`tel:+91${s.phone}`} className="inline-block py-1 hover:text-accent">{s.phone}</a></p>}
         </div>
       </div>
       <div className="border-t border-white/10 py-4 text-center text-xs">© {new Date().getFullYear()} {s.shopName}. All rights reserved.</div>

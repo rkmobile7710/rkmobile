@@ -20,7 +20,7 @@ export default function Bookings() {
   return (
     <>
       <PageHeader title="Service Bookings" subtitle={`${bookings.length} bookings · ${fresh} new`} />
-      <SummaryStrip items={[['All bookings', bookings.length], ['New', fresh, 'text-amber-600'], ['In progress', n('in_progress'), 'text-indigo-600'], ['Completed', n('completed'), 'text-green-700']]} />
+      <SummaryStrip items={[['All bookings', bookings.length], ['New', fresh, 'text-amber-700'], ['In progress', n('in_progress'), 'text-indigo-600'], ['Completed', n('completed'), 'text-green-700']]} />
       <FilterTabs label="Filter by status" value={st} onChange={setSt} items={[['', 'All', bookings.length], ...BOOKING_STATUS_LIST.map(([v, l]) => [v, l, n(v)])]} />
       <div className="mb-4 flex flex-wrap gap-3"><SearchInput label="Search bookings" placeholder="Name, phone, service, ref…" value={q} onChange={setQ} /></div>
       {!list.length ? <Empty icon={CalendarCheck} text={bookings.length ? 'No bookings match your filters.' : 'No service bookings yet. Customer requests from the Services page appear here.'} /> : (

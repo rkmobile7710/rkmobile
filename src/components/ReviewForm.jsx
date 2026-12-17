@@ -89,7 +89,7 @@ export default function ReviewForm({ product }) {
         </div>
       </div>
       <div>
-        <label htmlFor="rv-text" className="mb-1 block text-sm font-medium">Your review <span className="font-normal text-slate-400">(optional)</span></label>
+        <label htmlFor="rv-text" className="mb-1 block text-sm font-medium">Your review <span className="font-normal text-slate-500">(optional)</span></label>
         <textarea id="rv-text" rows={3} maxLength={2000} className="input" placeholder="What did you like or dislike?" value={comment} onChange={(e) => setComment(e.target.value)} />
       </div>
       <div>
@@ -103,7 +103,7 @@ export default function ReviewForm({ product }) {
             <button type="button" onClick={() => fileRef.current.click()} className="flex h-16 w-16 flex-col items-center justify-center rounded-md border-2 border-dashed border-slate-300 text-[11px] text-slate-500 hover:border-brand hover:text-brand"><ImagePlus size={18} />Photo</button>)}
         </div>
         <input ref={fileRef} data-testid="review-photo-input" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden onChange={pick} />
-        <p className="mt-1 text-xs text-slate-400">Optional. Up to 3 photos, JPG/PNG/WebP, up to 10 MB each (resized automatically).</p>
+        <p className="mt-1 text-xs text-slate-500">Optional. Up to 3 photos, JPG/PNG/WebP, up to 10 MB each (resized automatically).</p>
       </div>
       {err && <p role="alert" className="rounded bg-red-50 p-2 text-sm text-red-700">{err}</p>}
       <button className="btn btn-primary" disabled={busy}>{busy ? 'Submitting…' : 'Submit review'}</button>

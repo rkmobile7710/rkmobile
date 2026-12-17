@@ -47,13 +47,13 @@ export default function Login({ mode: initial = 'login' }) {
       <form onSubmit={submit} noValidate className="w-full max-w-sm space-y-4 rounded-2xl bg-white p-6 shadow-card">
         <div className="grid grid-cols-2 rounded-lg bg-slate-100 p-1 text-sm font-semibold">
           {[['login', 'Log in'], ['signup', 'Sign up']].map(([k, l]) => (
-            <button key={k} type="button" onClick={() => { setMode(k); setErr({}); setMsg('') }} className={`rounded-md py-2 ${mode === k ? 'bg-white text-navy shadow' : 'text-slate-500'}`}>{l}</button>))}
+            <button key={k} type="button" onClick={() => { setMode(k); setErr({}); setMsg('') }} aria-pressed={mode === k} className={`rounded-md py-2 ${mode === k ? 'bg-white text-navy shadow' : 'text-slate-600'}`}>{l}</button>))}
         </div>
         <h1 className="text-xl font-bold text-navy">{mode === 'login' ? 'Welcome back' : 'Create your account'}</h1>
         {mode === 'signup' && (
-          <div><label htmlFor="su-name" className="mb-1 block text-sm font-medium">Full name</label><input id="su-name" autoComplete="name" maxLength={100} className="input" value={f.name} onChange={set('name')} />{err.name && <p className="mt-1 text-xs text-red-600">{err.name}</p>}</div>)}
-        <div><label htmlFor="em" className="mb-1 block text-sm font-medium">Email</label><input id="em" type="email" autoComplete="email" className="input" value={f.email} onChange={set('email')} />{err.email && <p className="mt-1 text-xs text-red-600">{err.email}</p>}</div>
-        <div><label htmlFor="pw" className="mb-1 block text-sm font-medium">Password</label><input id="pw" type="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} className="input" value={f.password} onChange={set('password')} />{err.password && <p className="mt-1 text-xs text-red-600">{err.password}</p>}</div>
+          <div><label htmlFor="su-name" className="mb-1 block text-sm font-medium">Full name</label><input id="su-name" aria-invalid={!!err.name} aria-describedby={err.name ? 'su-name-err' : undefined} autoComplete="name" maxLength={100} className="input" value={f.name} onChange={set('name')} />{err.name && <p id="su-name-err" role="alert" className="mt-1 text-xs text-red-600">{err.name}</p>}</div>)}
+        <div><label htmlFor="em" className="mb-1 block text-sm font-medium">Email</label><input id="em" aria-invalid={!!err.email} aria-describedby={err.email ? 'em-err' : undefined} type="email" autoComplete="email" className="input" value={f.email} onChange={set('email')} />{err.email && <p id="em-err" role="alert" className="mt-1 text-xs text-red-600">{err.email}</p>}</div>
+        <div><label htmlFor="pw" className="mb-1 block text-sm font-medium">Password</label><input id="pw" aria-invalid={!!err.password} aria-describedby={err.password ? 'pw-err' : undefined} type="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} className="input" value={f.password} onChange={set('password')} />{err.password && <p id="pw-err" role="alert" className="mt-1 text-xs text-red-600">{err.password}</p>}</div>
         {err.form && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{err.form}</p>}
         {msg && <p role="status" className="rounded-lg bg-green-50 p-3 text-sm text-green-700">{msg}</p>}
         <button className="btn btn-primary w-full" disabled={busy}>{busy ? 'Please wait…' : mode === 'login' ? 'Log in' : 'Create account'}</button>

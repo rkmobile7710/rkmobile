@@ -10,11 +10,11 @@ export const Panel = ({ title, note, action, children, className = '', testId })
   </section>
 )
 
-export const More = ({ to, children = 'View all' }) => <Link to={to} className="text-sm font-semibold text-brand hover:underline">{children}</Link>
+export const More = ({ to, children = 'View all' }) => <Link to={to} className="-my-1 py-1 text-sm font-semibold text-brand hover:underline">{children}</Link>
 
 export const Nothing = ({ icon: Icon, text }) => (
   <div className="flex flex-1 flex-col items-center justify-center gap-2 py-8 text-center">
-    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-400"><Icon size={20} /></span>
+    <span className="flex h-11 w-11 items-center justify-center rounded-full bg-slate-100 text-slate-500"><Icon size={20} /></span>
     <p className="max-w-[16rem] text-sm text-slate-500">{text}</p>
   </div>
 )

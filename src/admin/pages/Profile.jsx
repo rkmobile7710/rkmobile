@@ -35,8 +35,8 @@ export default function Profile() {
           <p className="mt-3 truncate text-lg font-bold text-navy">{who}</p>
           <span className="mt-1 inline-flex items-center gap-1 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-brand"><ShieldCheck size={12} />Administrator</span>
           <dl className="mt-4 space-y-2 border-t border-slate-100 pt-4 text-left text-sm">
-            <div className="flex gap-2"><Mail size={15} className="mt-0.5 shrink-0 text-slate-400" /><div className="min-w-0"><dt className="sr-only">Email</dt><dd className="truncate">{user?.email}</dd></div></div>
-            {last && <div className="flex gap-2"><Clock size={15} className="mt-0.5 shrink-0 text-slate-400" /><div><dt className="text-xs text-slate-500">Last sign-in</dt><dd>{last}</dd></div></div>}
+            <div className="flex gap-2"><Mail size={15} className="mt-0.5 shrink-0 text-slate-500" /><div className="min-w-0"><dt className="sr-only">Email</dt><dd className="truncate">{user?.email}</dd></div></div>
+            {last && <div className="flex gap-2"><Clock size={15} className="mt-0.5 shrink-0 text-slate-500" /><div><dt className="text-xs text-slate-500">Last sign-in</dt><dd>{last}</dd></div></div>}
           </dl>
           <button className="btn btn-outline mt-4 w-full text-red-600" onClick={async () => { await signOut(); nav('/admin/login') }}><LogOut size={16} /> Log out</button>
         </Card>

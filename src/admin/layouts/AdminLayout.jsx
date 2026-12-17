@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { trapTab } from '../../lib/focusTrap.js'
 import { useSeo } from '../../hooks/useSeo.js'
 import { Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { LOW_STOCK } from '../../lib/constants.js'
@@ -53,7 +54,7 @@ function Shell() {
     const overflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'; behind.setAttribute('inert', '')
     drawer.current.querySelector('[data-autofocus]')?.focus()
-    const key = (e) => e.key === 'Escape' && setOpen(false)
+    const key = (e) => { if (e.key === 'Escape') setOpen(false); else trapTab(e, drawer.current) }
     const wide = window.matchMedia('(min-width: 1024px)')
     const resize = () => wide.matches && setOpen(false)
     window.addEventListener('keydown', key); wide.addEventListener('change', resize)

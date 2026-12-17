@@ -36,7 +36,7 @@ export default function Reviews() {
   return (
     <>
       <PageHeader title="Reviews" subtitle="Moderate customer reviews. Hidden reviews are removed from the website and from product ratings." />
-      {reviews.length > 0 && <SummaryStrip items={[['All reviews', reviews.length], ['Average rating', avg, 'text-amber-600'], ['Approved', count('approved'), 'text-green-700'], ['Hidden', count('hidden')]]} />}
+      {reviews.length > 0 && <SummaryStrip items={[['All reviews', reviews.length], ['Average rating', avg, 'text-amber-700'], ['Approved', count('approved'), 'text-green-700'], ['Hidden', count('hidden')]]} />}
       <FilterTabs label="Filter by status" value={filter} onChange={setFilter} items={[['', 'All', reviews.length], ['approved', 'Approved', count('approved')], ['hidden', 'Hidden', count('hidden')]]} />
       <div className="mb-4 flex flex-wrap gap-3">
         <SearchInput label="Search reviews" placeholder="Customer, product or review text…" value={q} onChange={setQ} />

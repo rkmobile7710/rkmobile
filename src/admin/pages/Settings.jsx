@@ -58,7 +58,7 @@ export default function Settings() {
           <div className="flex items-center gap-3 sm:col-span-2"><Toggle label="Cash on Delivery" checked={f.codEnabled} onChange={(v) => setF({ ...f, codEnabled: v })} /><span className="text-sm">Allow Cash on Delivery at checkout</span></div>
         </Block>
         <div className="sticky bottom-0 z-10 -mx-1 flex items-center justify-end gap-2 rounded-xl border border-slate-200 bg-white/95 p-3 shadow-lift backdrop-blur">
-          <span className={`mr-auto text-sm font-medium ${dirty ? 'text-amber-700' : 'text-slate-400'}`}>{dirty ? 'You have unsaved changes' : 'All changes saved'}</span>
+          <span className={`mr-auto text-sm font-medium ${dirty ? 'text-amber-700' : 'text-slate-500'}`}>{dirty ? 'You have unsaved changes' : 'All changes saved'}</span>
           <button type="button" className="btn btn-outline" onClick={() => { setF(settings); setErr({}) }}>Reset</button>
           <button className="btn btn-primary" disabled={busy}><Busy on={busy}>Save settings</Busy></button>
         </div>

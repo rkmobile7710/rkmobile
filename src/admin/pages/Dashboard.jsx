@@ -53,12 +53,12 @@ export default function Dashboard() {
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6">{stats.map((s) => <StatCard key={s.label} {...s} />)}</div>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-slate-200/70 bg-white px-4 py-3 text-sm shadow-card">
         {more.map(([l, v, Icon, to]) => {
-          const body = <><Icon size={16} className="text-slate-400" /><span className="text-slate-500">{l}</span><b className="text-navy">{v}</b></>
-          return to ? <Link key={l} to={to} className="flex items-center gap-2 hover:underline">{body}</Link> : <span key={l} className="flex items-center gap-2">{body}</span>
+          const body = <><Icon size={16} className="text-slate-500" /><span className="text-slate-500">{l}</span><b className="text-navy">{v}</b></>
+          return to ? <Link key={l} to={to} className="-my-1 flex items-center gap-2 py-1 hover:underline">{body}</Link> : <span key={l} className="flex items-center gap-2">{body}</span>
         })}
         <span className="flex flex-wrap gap-4 font-semibold text-brand lg:ml-auto">
-          <Link to="/admin/inventory" className="flex items-center gap-1.5 hover:underline"><Boxes size={15} /> Update stock</Link>
-          <Link to="/admin/banners" className="flex items-center gap-1.5 hover:underline"><Image size={15} /> Banners</Link>
+          <Link to="/admin/inventory" className="-my-1 flex items-center gap-1.5 py-1 hover:underline"><Boxes size={15} /> Update stock</Link>
+          <Link to="/admin/banners" className="-my-1 flex items-center gap-1.5 py-1 hover:underline"><Image size={15} /> Banners</Link>
         </span>
       </div>
       <div className="grid gap-5 xl:grid-cols-3"><SalesChart orders={orders} className="xl:col-span-2" /><OrdersChart orders={orders} /></div>

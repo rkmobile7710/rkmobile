@@ -16,7 +16,7 @@ export default function Pagination({ page, pageSize, total, onChange, className 
     <nav aria-label="Pagination" className={`mt-6 flex flex-wrap items-center justify-center gap-1.5 ${className}`}>
       <button className={`${btn} bg-white hover:bg-slate-50`} disabled={page <= 1} onClick={() => onChange(page - 1)} aria-label="Previous page"><ChevronLeft size={16} /></button>
       {pagesFor(page, last).map((n) => typeof n === 'string'
-        ? <span key={n} className="px-1 text-slate-400" aria-hidden="true">…</span>
+        ? <span key={n} className="px-1 text-slate-500" aria-hidden="true">…</span>
         : <button key={n} onClick={() => onChange(n)} aria-label={`Page ${n}`} aria-current={n === page ? 'page' : undefined}
             className={`${btn} ${n === page ? 'border-brand bg-brand text-white' : 'bg-white hover:bg-slate-50'}`}>{n}</button>)}
       <button className={`${btn} bg-white hover:bg-slate-50`} disabled={page >= last} onClick={() => onChange(page + 1)} aria-label="Next page"><ChevronRight size={16} /></button>

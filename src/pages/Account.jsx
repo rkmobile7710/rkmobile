@@ -44,8 +44,8 @@ export default function Account() {
       <form onSubmit={submit} noValidate className="mt-5 max-w-lg space-y-4 rounded-2xl bg-white p-6 shadow-card">
         <h2 className="font-bold text-navy">My Profile</h2>
         <div><label className="mb-1 block text-sm font-medium">Email</label><input className="input bg-slate-50" value={user.email} disabled /></div>
-        <div><label htmlFor="pf-name" className="mb-1 block text-sm font-medium">Full name</label><input id="pf-name" maxLength={100} className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />{err.name && <p className="mt-1 text-xs text-red-600">{err.name}</p>}</div>
-        <div><label htmlFor="pf-phone" className="mb-1 block text-sm font-medium">Mobile number</label><input id="pf-phone" inputMode="numeric" maxLength={10} className="input" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} />{err.phone && <p className="mt-1 text-xs text-red-600">{err.phone}</p>}</div>
+        <div><label htmlFor="pf-name" className="mb-1 block text-sm font-medium">Full name</label><input id="pf-name" aria-invalid={!!err.name} aria-describedby={err.name ? 'pf-name-err' : undefined} maxLength={100} className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />{err.name && <p id="pf-name-err" role="alert" className="mt-1 text-xs text-red-600">{err.name}</p>}</div>
+        <div><label htmlFor="pf-phone" className="mb-1 block text-sm font-medium">Mobile number</label><input id="pf-phone" aria-invalid={!!err.phone} aria-describedby={err.phone ? 'pf-phone-err' : undefined} inputMode="numeric" maxLength={10} className="input" value={f.phone} onChange={(e) => setF({ ...f, phone: e.target.value })} />{err.phone && <p id="pf-phone-err" role="alert" className="mt-1 text-xs text-red-600">{err.phone}</p>}</div>
         <div className="flex justify-between gap-2">
           <button type="button" className="btn btn-outline" onClick={async () => { await signOut(); notify('Logged out') }}><LogOut size={16} /> Log out</button>
           <button className="btn btn-primary" disabled={busy}>{busy ? 'Saving…' : 'Save changes'}</button>

@@ -8,7 +8,7 @@ import ProductGrid from '../components/ProductGrid.jsx'
 import ServiceCard from '../components/ServiceCard.jsx'
 import BookingModal from '../components/BookingModal.jsx'
 import Stars from '../components/Stars.jsx'
-import Gallery from '../components/Gallery.jsx'
+import ShopGallery from '../components/ShopGallery.jsx'
 import { EmptyState } from '../components/States.jsx'
 import { useHomeProducts, useCategories, useTestimonials } from '../hooks/useCatalog.js'
 import { useSettings } from '../context/SettingsContext.jsx'
@@ -39,14 +39,13 @@ export default function Home() {
     </Section>
   )
 
-  // Shop Gallery: only real uploaded photos (category and product images). Hidden until there are enough of them.
-  const gallery = useMemo(() => {
+  // Shop Gallery: real product photos from the live catalogue feed the "Mobile accessories" tab; the other tabs use photos
+  // listed in src/data/shopGallery.js, or clearly marked placeholders. Nothing here is invented.
+  const accessoryPhotos = useMemo(() => {
     const seen = new Set(), out = []
-    const add = (url, alt) => { if (url && !seen.has(url)) { seen.add(url); out.push({ url, alt }) } }
-    categories.forEach((c) => add(c.image?.url, c.name))
-    ;[...featured, ...newest, ...bestSellers, ...offers, ...accessories].forEach((p) => add(p.images?.[0]?.url, p.name))
-    return out.slice(0, 7)
-  }, [categories, featured, newest, bestSellers, offers, accessories])
+    accessories.forEach((p) => { const url = p.images?.[0]?.url; if (url && !seen.has(url)) { seen.add(url); out.push({ url, alt: p.name }) } })
+    return out.slice(0, 8)
+  }, [accessories])
 
   return (
     <>
@@ -110,12 +109,10 @@ export default function Home() {
         </Section>
       )}
 
-      {gallery.length >= 4 && (
-        <Section id="gallery">
-          <SectionHeader title="Shop Gallery" subtitle="A look at what we stock" to="/products" linkText="Browse store" icon={Camera} />
-          <Gallery images={gallery} />
-        </Section>
-      )}
+      <Section id="gallery">
+        <SectionHeader title="Shop Gallery" subtitle="Our shop, accessories, repair and printing services" to="/products" linkText="Browse store" icon={Camera} />
+        <ShopGallery accessoryPhotos={accessoryPhotos} />
+      </Section>
 
       <Section id="contact-cta">
         <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy to-blue-900 p-6 text-white sm:p-10">
@@ -127,7 +124,7 @@ export default function Home() {
               <p className="mt-2 flex gap-2 text-sm text-slate-300"><Clock size={16} className="mt-0.5 shrink-0 text-accent" />{settings.hours}</p>
             </div>
             <div className="flex flex-wrap items-center gap-3 md:justify-end">
-              {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="btn bg-green-500 text-white hover:bg-green-600"><MessageCircle size={16} /> WhatsApp Us</a>}
+              {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="btn bg-green-700 text-white hover:bg-green-800"><MessageCircle size={16} /> WhatsApp Us</a>}
               {settings.phone && <a href={`tel:${settings.phone}`} className="btn border border-white/30 text-white hover:bg-white/10"><Phone size={16} /> Call</a>}
               {settings.mapsUrl && <a href={settings.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn border border-white/30 text-white hover:bg-white/10"><MapPin size={16} /> Directions</a>}
               <Link to="/contact" className="btn btn-accent">Contact Page</Link>

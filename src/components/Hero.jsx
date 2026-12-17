@@ -85,9 +85,9 @@ export default function Hero() {
           <>
             <button aria-label="Previous slide" onClick={() => go(i - 1, -1)} className={`${arrow} left-3`}><ChevronLeft size={22} /></button>
             <button aria-label="Next slide" onClick={() => go(i + 1, 1)} className={`${arrow} right-3`}><ChevronRight size={22} /></button>
-            <div className="absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2">
-              {slides.map((x, k) => <button key={x.id} aria-label={`Go to slide ${k + 1}`} aria-current={k === i} onClick={() => go(k, k > i ? 1 : -1)} className={`h-2 rounded-full transition-all ${k === i ? 'w-7 bg-accent' : 'w-2 bg-white/50 hover:bg-white/80'}`} />)}
-              <button aria-label={playing ? 'Pause slideshow' : 'Play slideshow'} onClick={() => setPlaying(!playing)} className="ml-1 rounded-full bg-white/20 p-1 text-white hover:bg-white/30">{playing ? <Pause size={12} /> : <Play size={12} />}</button>
+            <div className="absolute bottom-1.5 left-1/2 z-10 flex -translate-x-1/2 items-center gap-0.5">
+              {slides.map((x, k) => <button key={x.id} aria-label={`Go to slide ${k + 1}`} aria-current={k === i} onClick={() => go(k, k > i ? 1 : -1)} className={`group flex h-6 items-center justify-center ${k === i ? 'w-9' : 'w-6'}`}><span className={`h-2 rounded-full transition-all ${k === i ? 'w-7 bg-accent' : 'w-2 bg-white/50 group-hover:bg-white/80'}`} /></button>)}
+              <button aria-label={playing ? 'Pause slideshow' : 'Play slideshow'} onClick={() => setPlaying(!playing)} className="ml-1 rounded-full bg-white/20 p-1.5 text-white hover:bg-white/30">{playing ? <Pause size={12} /> : <Play size={12} />}</button>
             </div>
           </>
         )}

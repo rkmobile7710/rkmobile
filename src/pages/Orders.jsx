@@ -39,10 +39,10 @@ export default function Orders() {
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2"><span className="font-mono font-bold text-navy">{o.number}</span><StatusBadge s={o.status} /></div>
                   <p className="mt-0.5 truncate text-sm text-slate-600">{o.items.map((i) => `${i.name} × ${i.qty}`).join(', ')}</p>
-                  <p className="text-xs text-slate-400">{fmtDate(o.date)} · {o.payment}</p>
+                  <p className="text-xs text-slate-500">{fmtDate(o.date)} · {o.payment}</p>
                 </div>
                 <div className="text-right"><p className="font-bold text-navy">{formatPrice(o.total)}</p></div>
-                <ChevronRight size={18} className="text-slate-400" />
+                <ChevronRight size={18} className="text-slate-500" />
               </Link>
             </li>))}
         </ul>)}

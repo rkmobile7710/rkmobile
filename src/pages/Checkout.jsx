@@ -155,7 +155,7 @@ export default function Checkout() {
           )}
 
           <section className="rounded-2xl bg-white p-5 shadow-card">
-            <h2 className="mb-3 font-bold text-navy">{needsAddress ? '4' : '3'}. Order notes <span className="text-sm font-normal text-slate-400">(optional)</span></h2>
+            <h2 className="mb-3 font-bold text-navy">{needsAddress ? '4' : '3'}. Order notes <span className="text-sm font-normal text-slate-500">(optional)</span></h2>
             <textarea id="co-notes" aria-label="Order notes" rows={2} maxLength={500} className="input" placeholder="Any instruction for the shop or delivery" value={f.notes} onChange={set('notes')} />
           </section>
         </div>

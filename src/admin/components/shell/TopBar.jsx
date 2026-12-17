@@ -56,7 +56,7 @@ export default function TopBar({ shopName, collapsed, onToggle, onMenu, alerts, 
         <Dropdown label="Account menu" buttonClass="flex items-center gap-2 rounded-xl p-1 transition hover:bg-slate-100 sm:pr-2"
           button={<><span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand font-bold text-white">{initial}</span>
             <span className="hidden max-w-[10rem] text-left md:block"><span className="block truncate text-sm font-semibold text-navy">{who}</span><span className="block text-xs text-slate-500">Administrator</span></span>
-            <ChevronDown size={14} className="hidden text-slate-400 sm:block" /></>}>
+            <ChevronDown size={14} className="hidden text-slate-500 sm:block" /></>}>
           <div className="border-b border-slate-100 px-4 py-3"><p className="truncate text-sm font-bold text-navy">{who}</p>{email && <p className="truncate text-xs text-slate-500">{email}</p>}
             <span className="mt-1 inline-block rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-semibold text-brand">Administrator</span></div>
           <Link to="/admin/profile" className={item}><UserCircle size={16} /> My profile</Link>

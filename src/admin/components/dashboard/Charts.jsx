@@ -16,7 +16,7 @@ export function SalesChart({ orders, className }) {
   const total = days.reduce((s, d) => s + d.sales, 0)
   const max = niceMax(Math.max(...days.map((d) => d.sales)))
   const shown = active === null ? null : days[active]
-  const pill = (on) => `rounded-md px-3 py-1 text-xs font-semibold transition ${on ? 'bg-white text-navy shadow-sm' : 'text-slate-500 hover:text-navy'}`
+  const pill = (on) => `rounded-md px-3 py-1 text-xs font-semibold transition ${on ? 'bg-white text-navy shadow-sm' : 'text-slate-600 hover:text-navy'}`
   return (
     <Panel testId="sales-chart" title="Sales Overview" className={className} note="Order value by order date. Cancelled and refunded orders are left out."
       action={<div role="group" aria-label="Sales period" className="flex rounded-lg bg-slate-100 p-1">{[7, 30].map((n) => <button key={n} aria-pressed={range === n} className={pill(range === n)} onClick={() => { setRange(n); setActive(null) }}>{n} days</button>)}</div>}>
@@ -32,7 +32,7 @@ export function SalesChart({ orders, className }) {
             </table></div>
           ) : (
             <div className="flex gap-2">
-              <div aria-hidden="true" className="flex h-48 flex-col justify-between text-right text-[11px] leading-none text-slate-400"><span>{shortRupees(max)}</span><span>{shortRupees(max / 2)}</span><span>₹0</span></div>
+              <div aria-hidden="true" className="flex h-48 flex-col justify-between text-right text-[11px] leading-none text-slate-500"><span>{shortRupees(max)}</span><span>{shortRupees(max / 2)}</span><span>₹0</span></div>
               <div className="min-w-0 flex-1">
                 <div className="relative h-48" onMouseLeave={() => setActive(null)}>
                   <div aria-hidden="true" className="absolute inset-0 flex flex-col justify-between"><i className="border-t border-slate-100" /><i className="border-t border-slate-100" /><i className="border-t border-slate-200" /></div>

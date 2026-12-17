@@ -5,25 +5,28 @@ const T = {
 }
 
 export const services = [
-  { id: 'repair', title: 'Mobile Hardware Repairing', icon: 'Wrench', tone: T.blue,
+  { id: 'repair', group: 'mobile', title: 'Mobile Hardware Repairing', icon: 'Wrench', tone: T.blue,
     description: 'Screen and battery replacement, charging connector repair, IC reballing and FRP services.',
     details: ['Screen replacement', 'Battery replacement', 'Charging connector repair', 'IC reballing', 'FRP services'], needsDevice: true },
-  { id: 'lamination', title: 'Machine Mobile Lamination', icon: 'Layers', tone: T.teal,
+  { id: 'lamination', group: 'mobile', title: 'Machine Mobile Lamination', icon: 'Layers', tone: T.teal,
     description: 'Machine-applied lamination for a bubble-free, long-lasting finish.',
     details: ['Bubble-free finish', 'Back skins available', 'Quick service'], needsDevice: true },
-  { id: 'accessories', title: 'Mobile Accessories', icon: 'Package', tone: T.amber,
+  { id: 'accessories', group: 'mobile', title: 'Mobile Accessories', icon: 'Package', tone: T.amber,
     description: 'Chargers, cables, earbuds, neckbands, covers and more, with help choosing the right one.',
     details: ['Chargers & cables', 'Earbuds & neckbands', 'Covers & glass'], needsDevice: true },
-  { id: 'wedding-cards', title: 'Wedding Card Printing', icon: 'BookOpen', tone: T.rose,
+  { id: 'wedding-cards', group: 'print', title: 'Wedding Card Printing', icon: 'BookOpen', tone: T.rose,
     description: 'Wedding card printing in custom designs and quantities.',
     details: ['Custom design', 'Bulk quantities', 'Proof before print'], needsDevice: false },
-  { id: 'photo', title: 'Photo Printing & Framing', icon: 'Image', tone: T.violet,
+  { id: 'photo', group: 'print', title: 'Photo Printing & Framing', icon: 'Image', tone: T.violet,
     description: 'Passport-size photos, photo printing and framing.',
     details: ['Passport-size photos', 'Photo printing', 'Framing'], needsDevice: false },
-  { id: 'forms', title: 'Online Form Services', icon: 'FileText', tone: T.green,
+  { id: 'forms', group: 'digital', title: 'Online Form Services', icon: 'FileText', tone: T.green,
     description: 'Help with government and private online forms.',
     details: ['Government forms', 'Private forms', 'Document upload help'], needsDevice: false },
 ]
+
+// Filter chips on the Services page.
+export const serviceGroups = [['all', 'All services'], ['mobile', 'Mobile'], ['print', 'Printing'], ['digital', 'Digital']]
 
 export const whyUs = [
   { icon: 'Wrench', title: 'Skilled Repair', text: 'Hardware and software repair done in-store.' },

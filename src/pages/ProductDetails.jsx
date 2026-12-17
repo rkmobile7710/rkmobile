@@ -1,6 +1,6 @@
 import { useMemo, useEffect, useRef, useState } from 'react'
 import { useParams, Link, useNavigate } from 'react-router-dom'
-import { Check, ShoppingCart, Zap, MessageCircle, BadgeCheck, Store, Truck, PackageX } from 'lucide-react'
+import { Check, ShoppingCart, Zap, MessageCircle, Store, Truck, PackageX } from 'lucide-react'
 import Stars from '../components/Stars.jsx'
 import ProductGrid from '../components/ProductGrid.jsx'
 import SectionHeader from '../components/SectionHeader.jsx'
@@ -12,54 +12,13 @@ import { recentlyViewed } from '../lib/recent.js'
 import QtyStepper from '../components/QtyStepper.jsx'
 import StockStatus from '../components/StockStatus.jsx'
 import WishButton from '../components/WishButton.jsx'
-import { useProduct, useRelated, useProductReviews, useReviewSummary } from '../hooks/useCatalog.js'
+import { useProduct, useRelated } from '../hooks/useCatalog.js'
 import { useAddToCart } from '../hooks/useAddToCart.js'
-import ReviewForm from '../components/ReviewForm.jsx'
+import Reviews from '../components/Reviews.jsx'
 import { productEnquiryMessage } from '../lib/whatsapp.js'
 import { useShop } from '../context/ShopContext.jsx'
 import { useSettings } from '../context/SettingsContext.jsx'
-import { formatPrice, discountPct, savingsAmount, fmtDate } from '../lib/utils.js'
-import { publicUrl } from '../services/mappers.js'
-import { BUCKETS } from '../lib/constants.js'
-
-function Reviews({ p }) {
-  const { data: reviews = [], isLoading } = useProductReviews(p.id)
-  const { data: sum } = useReviewSummary(p.id)
-  const total = sum?.total ?? reviews.length
-  const avg = sum?.average ?? (reviews.length ? reviews.reduce((s, r) => s + r.rating, 0) / reviews.length : 0)
-  const count = (s) => sum?.distribution?.[s] ?? reviews.filter((r) => r.rating === s).length
-  return (
-    <div id="reviews" className="scroll-mt-28 rounded-2xl bg-white p-5 shadow-card ring-1 ring-slate-100 sm:p-6">
-      <h2 className="mb-3 text-lg font-bold text-navy">Ratings & Reviews</h2>
-      {isLoading ? <div className="h-24 animate-pulse rounded bg-slate-100" /> : !total ? (
-        <p className="rounded-lg bg-slate-50 p-4 text-center text-sm text-slate-500">No reviews yet. Be the first to review this product.</p>
-      ) : (
-        <>
-          <div className="flex items-center gap-5">
-            <div className="text-center"><p className="text-4xl font-extrabold text-navy" data-testid="avg-rating">{avg.toFixed(1)}</p><Stars rating={avg} /><p className="text-xs text-slate-500">{total} review{total === 1 ? '' : 's'}</p></div>
-            <div className="flex-1 space-y-1.5">
-              {[5, 4, 3, 2, 1].map((s) => (
-                <div key={s} className="flex items-center gap-2 text-xs"><span className="w-3">{s}</span>
-                  <div className="h-2 flex-1 overflow-hidden rounded bg-slate-100"><div className="h-full bg-accent" style={{ width: `${(count(s) / total) * 100}%` }} /></div>
-                  <span className="w-5 text-right text-slate-500">{count(s)}</span></div>))}
-            </div>
-          </div>
-          <ul className="mt-5 divide-y">
-            {reviews.map((r) => (
-              <li key={r.id} className="py-3" data-testid="review-item">
-                <div className="flex flex-wrap items-center gap-2"><Stars rating={r.rating} size={14} /><span className="text-sm font-semibold text-navy">{r.name}</span>
-                  {r.verified && <span className="flex items-center gap-1 text-xs font-medium text-green-700"><BadgeCheck size={14} />Verified purchase</span>}
-                  <span className="ml-auto text-xs text-slate-400">{fmtDate(r.date)}</span></div>
-                {r.text && <p className="mt-1 text-sm text-slate-600">{r.text}</p>}
-                {r.imagePaths.length > 0 && <div className="mt-2 flex gap-2">{r.imagePaths.map((path) => <a key={path} href={publicUrl(BUCKETS.review, path)} target="_blank" rel="noopener noreferrer"><img src={publicUrl(BUCKETS.review, path)} alt="Customer photo" loading="lazy" className="h-16 w-16 rounded-md object-cover" /></a>)}</div>}
-              </li>))}
-          </ul>
-        </>
-      )}
-      <ReviewForm product={p} />
-    </div>
-  )
-}
+import { formatPrice, discountPct, savingsAmount } from '../lib/utils.js'
 
 import { useSeo } from '../hooks/useSeo.js'
 import { productLd, clip } from '../lib/seo.js'
@@ -120,11 +79,11 @@ export default function ProductDetails() {
   const specs = Object.entries(p.specs)
   const buyNow = () => { add(qty); if (p.stock > 0) nav('/checkout') }
   const addLabel = out ? 'Out of Stock' : done ? <><Check size={18} /> Added to Cart</> : <><ShoppingCart size={18} /> Add to Cart</>
-  const addCls = `btn py-3.5 text-base ${done ? '!bg-green-600 !text-white' : 'btn-accent'} ${out ? '!bg-slate-200 !text-slate-500' : ''}`
+  const addCls = `btn py-3.5 text-base ${done ? '!bg-green-700 !text-white' : 'btn-accent'} ${out ? '!bg-slate-200 !text-slate-500' : ''}`
 
   return (
     <div className="container-x py-6 pb-28 lg:pb-10">
-      <nav aria-label="Breadcrumb" className="mb-4 text-sm text-slate-500"><Link to="/" className="hover:text-brand">Home</Link> / {p.categorySlug && <><Link to={`/products?category=${p.categorySlug}`} className="hover:text-brand">{p.categoryName}</Link> / </>}<span className="text-ink">{p.name}</span></nav>
+      <nav aria-label="Breadcrumb" className="mb-4 text-sm text-slate-500"><Link to="/" className="inline-block py-1 hover:text-brand">Home</Link> / {p.categorySlug && <><Link to={`/products?category=${p.categorySlug}`} className="inline-block py-1 hover:text-brand">{p.categoryName}</Link> / </>}<span className="text-ink">{p.name}</span></nav>
 
       <div className="grid gap-6 md:grid-cols-2 md:gap-8 lg:grid-cols-[minmax(0,1fr)_400px]">
         <div className="md:col-start-1 md:row-start-1"><ProductGallery product={p} /></div>
@@ -135,18 +94,18 @@ export default function ProductDetails() {
             <ProductBadges product={p} max={3} className="mb-2" />
             {p.brand && <p className="text-sm font-semibold text-brand">{p.brand}</p>}
             <h1 className="mt-0.5 text-2xl font-bold leading-tight text-navy">{p.name}</h1>
-            <a href="#reviews" className="mt-2 inline-flex items-center gap-2 text-sm hover:text-brand" data-testid="rating-link">
+            <a href="#reviews" className="-mb-1.5 mt-0.5 inline-flex items-center gap-2 py-1.5 text-sm hover:text-brand" data-testid="rating-link">
               {p.reviews > 0 ? <><Stars rating={p.rating} size={16} /><span className="font-semibold">{p.rating.toFixed(1)}</span><span className="text-slate-500">({p.reviews} review{p.reviews === 1 ? '' : 's'})</span></> : <span className="text-slate-500">No reviews yet · be the first to review</span>}
             </a>
 
             <div className="mt-4 border-t pt-4">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                 <span className="text-4xl font-extrabold text-navy" data-testid="price">{formatPrice(p.price)}</span>
-                {off > 0 && <><span className="text-lg text-slate-400 line-through" data-testid="mrp">{formatPrice(p.mrp)}</span><span className="rounded-md bg-green-50 px-2 py-0.5 text-sm font-bold text-green-700" data-testid="off">{off}% OFF</span></>}
+                {off > 0 && <><span className="text-lg text-slate-500 line-through" data-testid="mrp">{formatPrice(p.mrp)}</span><span className="rounded-md bg-green-50 px-2 py-0.5 text-sm font-bold text-green-700" data-testid="off">{off}% OFF</span></>}
               </div>
               {save > 0 && <p className="mt-1.5 text-sm font-semibold text-green-700" data-testid="savings">You save {formatPrice(save)} on MRP</p>}
-              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1"><StockStatus stock={p.stock} className="!text-sm" />{p.sku && <span className="text-xs text-slate-400">SKU: {p.sku}</span>}</div>
-              {out && <p className="mt-2 flex items-start gap-2 rounded-lg bg-slate-50 p-3 text-sm text-slate-600"><PackageX size={18} className="mt-0.5 shrink-0 text-slate-400" /> This product is currently out of stock. Ask us on WhatsApp when it will be back.</p>}
+              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1"><StockStatus stock={p.stock} className="!text-sm" />{p.sku && <span className="text-xs text-slate-500">SKU: {p.sku}</span>}</div>
+              {out && <p className="mt-2 flex items-start gap-2 rounded-lg bg-slate-50 p-3 text-sm text-slate-600"><PackageX size={18} className="mt-0.5 shrink-0 text-slate-500" /> This product is currently out of stock. Ask us on WhatsApp when it will be back.</p>}
             </div>
 
             {!out && (
@@ -163,7 +122,7 @@ export default function ProductDetails() {
             {done && <button type="button" onClick={() => setCartOpen(true)} className="mt-2 text-sm font-semibold text-brand hover:underline" data-testid="view-cart-link">View cart →</button>}
             <div className="mt-3 grid grid-cols-2 gap-3">
               <WishButton id={p.id} name={p.name} variant="button" className="py-3" />
-              {wa ? <a href={wa} target="_blank" rel="noopener noreferrer" className="btn bg-green-500 py-3 text-white hover:bg-green-600"><MessageCircle size={18} /> WhatsApp</a> : <span />}
+              {wa ? <a href={wa} target="_blank" rel="noopener noreferrer" className="btn bg-green-700 py-3 text-white hover:bg-green-800"><MessageCircle size={18} /> WhatsApp</a> : <span />}
             </div>
 
             {!out && (
@@ -195,10 +154,10 @@ export default function ProductDetails() {
       <div data-testid="sticky-bar" aria-hidden={!showBar}
         className={`fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 shadow-[0_-8px_24px_rgba(16,24,39,.12)] backdrop-blur transition-[transform,visibility] duration-300 lg:hidden ${showBar ? 'translate-y-0' : 'invisible translate-y-full'}`}>
         <div className="container-x flex items-center gap-3 py-2.5">
-          <div className="min-w-0 leading-tight"><p className="text-lg font-extrabold text-navy">{formatPrice(p.price)}</p>{off > 0 && <p className="text-[11px] text-slate-400"><span className="line-through">{formatPrice(p.mrp)}</span> <span className="font-bold text-green-700">{off}% off</span></p>}</div>
+          <div className="min-w-0 leading-tight"><p className="text-lg font-extrabold text-navy">{formatPrice(p.price)}</p>{off > 0 && <p className="text-[11px] text-slate-500"><span className="line-through">{formatPrice(p.mrp)}</span> <span className="font-bold text-green-700">{off}% off</span></p>}</div>
           {!out && <QtyStepper compact value={qty} max={p.stock} onChange={setQty} className="ml-auto shrink-0" />}
           <button type="button" disabled={out} data-testid="sticky-add" onClick={() => add(qty)} tabIndex={showBar ? 0 : -1}
-            className={`btn h-11 flex-1 ${out ? 'ml-auto' : ''} ${done ? '!bg-green-600 !text-white' : 'btn-accent'} ${out ? '!bg-slate-200 !text-slate-500' : ''}`}>
+            className={`btn h-11 flex-1 whitespace-nowrap !px-3 ${out ? 'ml-auto' : ''} ${done ? '!bg-green-700 !text-white' : 'btn-accent'} ${out ? '!bg-slate-200 !text-slate-500' : ''}`}>
             {out ? 'Out of Stock' : done ? <><Check size={17} /> Added</> : <><ShoppingCart size={17} /> Add to Cart</>}
           </button>
         </div>

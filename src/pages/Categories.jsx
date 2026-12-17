@@ -19,7 +19,7 @@ export default function Categories() {
             const n = counts[c.id] || 0
             return (
               <Link key={c.id} to={`/products?category=${c.slug}`} className="group overflow-hidden rounded-xl bg-white shadow-card transition hover:-translate-y-1 hover:shadow-lg">
-                <ImageBox src={c.image?.url} alt={c.name} icon={c.icon} tone={c.tone} className="h-28 sm:h-36" size={44} />
+                <ImageBox src={c.image?.url} alt="" icon={c.icon} tone={c.tone} className="h-28 sm:h-36" size={44} />
                 <div className="p-4"><h2 className="font-bold text-navy">{c.name}</h2>
                   <p className="text-sm text-slate-500">{n} product{n === 1 ? '' : 's'}</p></div>
               </Link>

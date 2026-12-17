@@ -29,7 +29,7 @@ function Timeline({ order }) {
         <li key={v} className="flex flex-1 flex-col items-center text-center" aria-current={i === cur ? 'step' : undefined}>
           <div className="flex w-full items-center">
             <span className={`h-0.5 flex-1 ${i === 0 ? 'bg-transparent' : i <= cur ? 'bg-green-500' : 'bg-slate-200'}`} />
-            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${i <= cur ? 'bg-green-500 text-white' : 'bg-slate-200 text-slate-500'}`}>{i <= cur ? <Check size={14} /> : i + 1}</span>
+            <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${i <= cur ? 'bg-green-700 text-white' : 'bg-slate-200 text-slate-500'}`}>{i <= cur ? <Check size={14} /> : i + 1}</span>
             <span className={`h-0.5 flex-1 ${i === steps.length - 1 ? 'bg-transparent' : i < cur ? 'bg-green-500' : 'bg-slate-200'}`} />
           </div>
           <span className={`mt-1 text-[11px] leading-tight sm:text-xs ${i === cur ? 'font-bold text-navy' : 'text-slate-500'}`}>{label}</span>
@@ -100,7 +100,7 @@ export default function OrderDetails() {
             <p className="mt-1 text-slate-600">{o.isPickup ? `${settings.address} (${settings.hours})` : o.address}</p>
             {o.notes && <p className="mt-3 border-t pt-3 text-slate-600"><span className="font-medium text-ink">Your note: </span>{o.notes}</p>}
           </section>
-          {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="btn w-full bg-green-500 py-3 text-white hover:bg-green-600"><MessageCircle size={18} /> Ask about this order on WhatsApp</a>}
+          {wa && <a href={wa} target="_blank" rel="noopener noreferrer" className="btn w-full bg-green-700 py-3 text-white hover:bg-green-800"><MessageCircle size={18} /> Ask about this order on WhatsApp</a>}
         </aside>
       </div>
     </div>

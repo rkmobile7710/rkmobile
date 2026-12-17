@@ -35,7 +35,7 @@ export default function AnnouncementBar() {
   const Icon = m.icon
   const close = () => { setClosed(true); try { sessionStorage.setItem(KEY, '1') } catch { /* private mode */ } }
   const go = (d) => setI((x) => (x + d + n) % n)
-  const link = 'ml-2 shrink-0 font-semibold text-accent underline-offset-2 hover:underline'
+  const link = 'ml-2 shrink-0 py-1 font-semibold text-accent underline-offset-2 hover:underline'
 
   return (
     <div role="region" aria-label="Announcements" className="bg-gradient-to-r from-brand via-blue-700 to-navy text-white"
@@ -48,7 +48,7 @@ export default function AnnouncementBar() {
           {m.href ? <a href={m.href} target="_blank" rel="noopener noreferrer" className={link}>{m.cta}</a> : <Link to={m.to} className={link}>{m.cta}</Link>}
         </p>
         <button onClick={() => go(1)} aria-label="Next announcement" className="hidden rounded p-1 text-white/70 hover:bg-white/10 hover:text-white sm:block"><ChevronRight size={16} /></button>
-        <button onClick={close} aria-label="Dismiss announcements" className="rounded p-1 text-white/70 hover:bg-white/10 hover:text-white"><X size={16} /></button>
+        <button onClick={close} aria-label="Dismiss announcements" className="-my-1 rounded p-2 text-white/70 hover:bg-white/10 hover:text-white"><X size={16} /></button>
       </div>
     </div>
   )

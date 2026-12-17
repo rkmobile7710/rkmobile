@@ -58,7 +58,7 @@ export default function OrderSuccess() {
 
         <div className="grid gap-2 sm:grid-cols-2">
           {waUrl && <a data-testid="wa-order" href={waUrl} target="_blank" rel="noopener noreferrer"
-            className={`btn py-3 text-white ${step.kind === 'whatsapp' ? 'bg-green-600 hover:bg-green-700 sm:col-span-2' : 'bg-green-500 hover:bg-green-600'}`}><MessageCircle size={18} /> {step.kind === 'whatsapp' ? 'Confirm order on WhatsApp' : 'Send order details on WhatsApp'}</a>}
+            className={`btn py-3 text-white ${step.kind === 'whatsapp' ? 'bg-green-700 hover:bg-green-800 sm:col-span-2' : 'bg-green-700 hover:bg-green-800'}`}><MessageCircle size={18} /> {step.kind === 'whatsapp' ? 'Confirm order on WhatsApp' : 'Send order details on WhatsApp'}</a>}
           {order.loggedIn ? <Link to="/orders" className="btn btn-primary">View my orders</Link> : <Link to="/login?next=/orders" className="btn btn-outline">Log in to track orders</Link>}
           <Link to="/products" className="btn btn-outline">Continue shopping</Link>
         </div>

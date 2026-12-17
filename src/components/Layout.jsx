@@ -5,6 +5,7 @@ import Navbar from './Navbar.jsx'
 import Footer from './Footer.jsx'
 import Toast from './Toast.jsx'
 import CartDrawer from './CartDrawer.jsx'
+import BackToTop from './BackToTop.jsx'
 import { useSettings } from '../context/SettingsContext.jsx'
 
 export default function Layout() {
@@ -24,9 +25,10 @@ export default function Layout() {
       <Footer />
       <CartDrawer />
       <Toast />
+      <BackToTop />
       {wa && (
         <a href={wa} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp"
-          className="wa-fab fixed bottom-4 right-4 z-30 rounded-full bg-green-500 p-3.5 text-white shadow-lg transition hover:scale-110">
+          className="wa-fab fixed bottom-4 right-4 z-30 rounded-full bg-green-600 p-3.5 text-white shadow-lg transition hover:scale-110 hover:bg-green-700">
           <MessageCircle />
         </a>
       )}

@@ -27,14 +27,20 @@ export function ShopProvider({ children }) {
 
   useEffect(() => { try { localStorage.setItem('rk_cart', JSON.stringify(cart)) } catch {} }, [cart])
   useEffect(() => { try { localStorage.setItem('rk_wish', JSON.stringify(wishlist)) } catch {} }, [wishlist])
-  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), 2600); return () => clearTimeout(t) }, [toast])
+  useEffect(() => { if (!toast) return; const t = setTimeout(() => setToast(null), toast.dur); return () => clearTimeout(t) }, [toast])
   // the same cart in another tab stays in sync
   useEffect(() => {
     const h = (e) => { if (e.key === 'rk_cart') setCart(cleanCart(load('rk_cart', []))); if (e.key === 'rk_wish') setWishlist(onlyIds(load('rk_wish', []))) }
     window.addEventListener('storage', h); return () => window.removeEventListener('storage', h)
   }, [])
 
-  const notify = useCallback((msg) => setToast({ msg, k: Date.now() }), [])
+  // notify(msg) works exactly as before. Optional 2nd argument: a type string ('success' | 'info' | 'warning' | 'error') or
+  // { type, action: { label, onClick } } for a button inside the toast (e.g. "View cart", "Undo"). Toasts with a button stay a little longer.
+  const notify = useCallback((msg, opts) => {
+    const o = typeof opts === 'string' ? { type: opts } : opts || {}
+    setToast({ msg, k: Date.now(), type: o.type || 'info', action: o.action || null, dur: o.action ? 4800 : 2600 })
+  }, [])
+  const dismissToast = useCallback(() => setToast(null), [])
 
   // The cart needs live data (price, stock) for the products IN the cart only, not the whole catalogue.
   const cartKey = useMemo(() => cart.map((i) => i.id).sort(), [cart.map((i) => i.id).sort().join(',')]) // eslint-disable-line react-hooks/exhaustive-deps
@@ -80,7 +86,7 @@ export function ShopProvider({ children }) {
 
   // `product` = a product object (from a card, the product page or the wishlist); its stock decides the limit.
   const addToCart = useCallback((product, qty = 1) => {
-    if (!product || product.stock <= 0) return notify('This item is out of stock')
+    if (!product || product.stock <= 0) return notify('This item is out of stock', 'warning')
     let result = 'added'
     setCart((c) => {
       const ex = c.find((i) => i.id === product.id)
@@ -92,7 +98,9 @@ export function ShopProvider({ children }) {
       return ex ? c.map((i) => (i.id === product.id ? { ...i, qty: next } : i)) : [...c, { id: product.id, qty: next }]
     })
     // setState updaters run during the next render, so the toast is queued after it
-    queueMicrotask(() => notify(result === 'full' ? `You already have all ${product.stock} available in your cart` : result === 'capped' ? `Only ${product.stock} available: cart quantity limited to stock` : 'Added to cart'))
+    queueMicrotask(() => result === 'added'
+      ? notify('Added to cart', { type: 'success', action: { label: 'View cart', onClick: () => setCartOpen(true) } })
+      : notify(result === 'full' ? `You already have all ${product.stock} available in your cart` : `Only ${product.stock} available: cart quantity limited to stock`, 'warning'))
   }, [notify])
 
   const setQty = useCallback((id, qty) => {
@@ -107,14 +115,14 @@ export function ShopProvider({ children }) {
   const toggleWish = useCallback(async (id) => {
     const has = wishlist.includes(id)
     setWishlist((w) => (has ? w.filter((x) => x !== id) : [...w, id]))
-    notify(has ? 'Removed from wishlist' : 'Saved to wishlist')
+    notify(has ? 'Removed from wishlist' : 'Saved to wishlist', has ? 'info' : 'success')
     if (!user) return
     const { error } = has
       ? await supabase.from('wishlists').delete().eq('product_id', id).eq('user_id', user.id)
       : await supabase.from('wishlists').insert({ user_id: user.id, product_id: id })
     if (error && error.code !== '23505') {
       setWishlist((w) => (has ? [...w, id] : w.filter((x) => x !== id)))   // roll back
-      notify(friendlyError(error))
+      notify(friendlyError(error), 'error')
     }
   }, [wishlist, user, notify])
 
@@ -126,6 +134,6 @@ export function ShopProvider({ children }) {
     cart, lines, totals, wishlist, cartCount, addToCart, setQty, removeFromCart, clearCart, toggleWish, notify, cartOpen, setCartOpen,
     cartReady: !productsLoading, cartError: cartQuery.isError, refetchCart,
   }), [cart, lines, totals, wishlist, cartCount, addToCart, setQty, removeFromCart, clearCart, toggleWish, notify, cartOpen, productsLoading, cartQuery.isError, refetchCart])
-  const toastValue = useMemo(() => ({ toast }), [toast])
+  const toastValue = useMemo(() => ({ toast, dismiss: dismissToast }), [toast, dismissToast])
   return <Ctx.Provider value={value}><ToastCtx.Provider value={toastValue}>{children}</ToastCtx.Provider></Ctx.Provider>
 }

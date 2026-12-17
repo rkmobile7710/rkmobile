@@ -8,7 +8,7 @@ import { formatPrice, fmtDate } from '../../../lib/utils.js'
 
 const Thumb = ({ p }) => p.images[0]
   ? <img src={p.images[0].url} alt="" loading="lazy" className="h-10 w-10 shrink-0 rounded-lg border border-slate-100 object-cover" />
-  : <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-400"><Package size={18} /></span>
+  : <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-500"><Package size={18} /></span>
 
 export function TopSelling({ products }) {
   const best = topSelling(products)

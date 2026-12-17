@@ -9,7 +9,7 @@ import { recentSearches } from '../lib/recent.js'
 
 const Hit = ({ text, q }) => highlight(text, q).map((x, i) => (x.hit ? <mark key={i} className="rounded-sm bg-amber-100 px-0 text-inherit">{x.text}</mark> : <Fragment key={i}>{x.text}</Fragment>))
 const Head = ({ children, action }) => (
-  <li className="flex items-center justify-between px-4 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-slate-400" role="presentation">{children}{action}</li>
+  <li className="flex items-center justify-between px-4 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-slate-500" role="presentation">{children}{action}</li>
 )
 
 // Search field with live suggestions. Matching runs in the browser on the cached catalogue (the same data the results page uses),
@@ -84,7 +84,7 @@ export default function SearchBox({ className = '', placeholder = 'Search charge
       </button>
       {it.type === 'recent' && (
         <button type="button" tabIndex={-1} aria-label={`Remove “${it.label}” from recent searches`} onMouseDown={(e) => e.preventDefault()}
-          onClick={() => setRecent(recentSearches.remove(it.label))} className="mr-2 rounded-full p-1.5 text-slate-400 hover:bg-slate-200 hover:text-slate-600"><X size={14} /></button>
+          onClick={() => setRecent(recentSearches.remove(it.label))} className="mr-2 rounded-full p-1.5 text-slate-500 hover:bg-slate-200 hover:text-slate-600"><X size={14} /></button>
       )}
     </li>
   )
@@ -97,20 +97,20 @@ export default function SearchBox({ className = '', placeholder = 'Search charge
       <form onSubmit={submit} role="search" className="flex overflow-hidden rounded-lg bg-white ring-2 ring-transparent transition focus-within:ring-accent">
         <input ref={input} value={q} onChange={(e) => { setQ(e.target.value); setOpen(true); setActive(-1) }} onFocus={() => { setRecent(recentSearches.load()); setUsed(true); setOpen(true) }} onKeyDown={onKey}
           placeholder={placeholder} aria-label="Search products" role="combobox" aria-expanded={show} aria-controls={id} aria-autocomplete="list" aria-activedescendant={active >= 0 ? optId(active) : undefined} autoComplete="off" enterKeyHint="search"
-          className="min-w-0 flex-1 border-0 bg-transparent px-4 py-2.5 text-sm text-ink outline-none placeholder:text-slate-400" />
-        {q && <button type="button" aria-label="Clear search" onClick={clear} className="px-2 text-slate-400 hover:text-slate-600"><X size={16} /></button>}
+          className="min-w-0 flex-1 border-0 bg-transparent px-4 py-2.5 text-sm text-ink outline-none placeholder:text-slate-500" />
+        {q && <button type="button" aria-label="Clear search" onClick={clear} className="px-2 text-slate-500 hover:text-slate-600"><X size={16} /></button>}
         <button className="bg-accent px-4 text-navy transition hover:bg-amber-400" aria-label="Search"><Search size={18} /></button>
       </form>
       {show && (
         <ul id={id} role="listbox" aria-label="Search suggestions" className="results-in absolute inset-x-0 top-full z-50 mt-2 max-h-[70vh] overflow-y-auto rounded-xl bg-white py-2 shadow-lift ring-1 ring-slate-200">
           {!typed && recent.length > 0 && <Head action={<button type="button" onMouseDown={(e) => e.preventDefault()} onClick={() => setRecent(recentSearches.clear())} className="font-semibold normal-case tracking-normal text-brand hover:underline">Clear all</button>}>Recent searches</Head>}
-          {!typed && recent.map((r) => { idx++; return row(items[idx], idx, <Clock size={16} className="shrink-0 text-slate-400" />) })}
+          {!typed && recent.map((r) => { idx++; return row(items[idx], idx, <Clock size={16} className="shrink-0 text-slate-500" />) })}
           {cats.length > 0 && <Head>{searching ? 'Categories' : 'Popular categories'}</Head>}
-          {cats.map(() => { idx++; return row(items[idx], idx, <LayoutGrid size={16} className="shrink-0 text-brand" />, <span className="text-xs text-slate-400">Category</span>) })}
+          {cats.map(() => { idx++; return row(items[idx], idx, <LayoutGrid size={16} className="shrink-0 text-brand" />, <span className="text-xs text-slate-500">Category</span>) })}
           {brands.length > 0 && <Head>Brands</Head>}
-          {brands.map(() => { idx++; return row(items[idx], idx, <BadgeCheck size={16} className="shrink-0 text-brand" />, <span className="text-xs text-slate-400">Brand</span>) })}
+          {brands.map(() => { idx++; return row(items[idx], idx, <BadgeCheck size={16} className="shrink-0 text-brand" />, <span className="text-xs text-slate-500">Brand</span>) })}
           {searching && <Head>Products</Head>}
-          {searching && loading && !prods.length && <li role="presentation" className="px-4 py-2 text-sm text-slate-400">Searching…</li>}
+          {searching && loading && !prods.length && <li role="presentation" className="px-4 py-2 text-sm text-slate-500">Searching…</li>}
           {searching && error && <li role="presentation" className="px-4 py-2 text-sm text-slate-500">Suggestions are unavailable right now. Press Enter to search.</li>}
           {prods.map((p) => { idx++; return row(items[idx], idx,
             <ImageBox src={p.images[0]?.url} alt="" icon={p.icon} tone={p.tone} className="h-10 w-10 shrink-0 rounded-md" size={16} />,
@@ -119,7 +119,7 @@ export default function SearchBox({ className = '', placeholder = 'Search charge
           {searching && (
             <li role="presentation" className="mt-1 border-t border-slate-100">
               <button type="button" tabIndex={-1} onClick={() => searchAll(typed)} className="flex w-full items-center gap-2 px-4 py-2.5 text-sm font-semibold text-brand hover:bg-slate-50">
-                <Tag size={15} /> See all results for “{typed}”{found?.total > 0 && <span className="font-normal text-slate-400">({found.total})</span>}
+                <Tag size={15} /> See all results for “{typed}”{found?.total > 0 && <span className="font-normal text-slate-500">({found.total})</span>}
               </button>
             </li>
           )}
