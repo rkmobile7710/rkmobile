@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { m } from 'framer-motion'
 import { CalendarCheck, Check, Info } from 'lucide-react'
 import { getIcon } from '../lib/icons.js'
@@ -21,6 +22,7 @@ export default function ServiceCard({ service: s, onBook, onDetails, compact }) 
               {s.details.map((d) => <li key={d} className="inline-flex items-center gap-1 rounded-full bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600 ring-1 ring-slate-200"><Check size={12} className="text-green-600" />{d}</li>)}
             </ul>
           )}
+          {s.id === 'wedding-cards' && <Link to="/cards" className="mt-3 text-sm font-semibold text-brand underline">View card samples</Link>}
           <div className={`mt-auto grid gap-2 pt-4 ${onDetails ? 'grid-cols-[1fr_auto]' : ''}`}>
             <button onClick={() => onBook(s)} className="btn btn-primary w-full"><CalendarCheck size={16} /> Book Now</button>
             {onDetails && <button onClick={() => onDetails(s)} aria-label={`Details: ${s.title}`} className="btn btn-outline" data-testid="service-details-btn"><Info size={16} /> Details</button>}

@@ -15,6 +15,8 @@ const OrderSuccess = lazy(() => import('./pages/OrderSuccess.jsx'))
 const Orders = lazy(() => import('./pages/Orders.jsx'))
 const OrderDetails = lazy(() => import('./pages/OrderDetails.jsx'))
 const Wishlist = lazy(() => import('./pages/Wishlist.jsx'))
+const Cards = lazy(() => import('./pages/Cards.jsx'))
+const AdminCards = lazy(() => import('./admin/pages/Cards.jsx'))
 const AdminLayout = lazy(() => import('./admin/layouts/AdminLayout.jsx'))
 const AdminLogin = lazy(() => import('./admin/pages/Login.jsx'))
 const Dashboard = lazy(() => import('./admin/pages/Dashboard.jsx'))
@@ -43,6 +45,7 @@ export default function App() {
         <Route path="reviews" element={<AdminReviews />} />
         <Route path="inventory" element={<AdminInventory />} />
         <Route path="bookings" element={<AdminBookings />} />
+        <Route path="cards" element={<AdminCards />} />
         <Route path="banners" element={<AdminBanners />} />
         <Route path="settings" element={<AdminSettings />} />
         <Route path="profile" element={<AdminProfile />} />
@@ -52,6 +55,7 @@ export default function App() {
         <Route path="/products" element={<Products />} />
         <Route path="/products/:id" element={<ProductDetails />} />
         <Route path="/categories" element={<Categories />} />
+        <Route path="/cards" element={<Cards />} />
         <Route path="/services" element={<Services />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/login" element={<Login />} />
