@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Package, ShoppingBag, Clock, Users, IndianRupee, AlertTriangle, Plus, Boxes, Image, CheckCircle2, CalendarCheck, Star, RefreshCw } from 'lucide-react'
 import { useAdmin } from '../context/AdminContext.jsx'
+import StockSummary from '../components/StockSummary.jsx'
 import { PageHeader } from '../components/ui.jsx'
 import { StatCard } from '../components/dashboard/parts.jsx'
 import { SalesChart, OrdersChart } from '../components/dashboard/Charts.jsx'
@@ -50,6 +51,8 @@ export default function Dashboard() {
         {refreshButton}
         <Link to="/admin/products?new=1" className="btn btn-primary"><Plus size={16} /> Add Product</Link>
       </PageHeader>
+      <StockSummary />
+      <Link to="/admin/stock" className="inline-block text-sm font-semibold text-brand underline">Add new stock and see purchase prices</Link>
       <div className="grid grid-cols-2 gap-3 md:grid-cols-3 2xl:grid-cols-6">{stats.map((s) => <StatCard key={s.label} {...s} />)}</div>
       <div className="flex flex-wrap items-center gap-x-6 gap-y-3 rounded-2xl border border-slate-200/70 bg-white px-4 py-3 text-sm shadow-card">
         {more.map(([l, v, Icon, to]) => {
