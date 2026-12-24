@@ -75,7 +75,7 @@ export default function Navbar() {
           <Link to="/" className="group flex shrink-0 items-center gap-2 text-white" aria-label={`${settings.shopName} home`}>
             <img src={wideLogo} alt="" width="748" height="200" className="h-9 w-auto transition-transform duration-300 group-hover:scale-105 sm:h-12" />
           </Link>
-          <SearchBox className="ml-auto hidden min-w-0 max-w-xl flex-1 md:block lg:mx-4" />
+          <SearchBox className="ml-auto hidden min-w-0 flex-1 md:block lg:mx-4" />
           <div className="ml-auto flex shrink-0 items-center gap-4 sm:gap-5 md:ml-0">
             <Link className={`icon-btn ${iconLabel}`} to={user ? '/account' : '/login'} aria-label={user ? 'My account' : 'Log in or sign up'}>
               <User size={22} /><span className="hidden text-[11px] font-medium lg:block">{user ? 'Account' : 'Login'}</span>
