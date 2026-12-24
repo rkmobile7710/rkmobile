@@ -29,7 +29,7 @@ export const fmtDate = (d) => new Date(d).toLocaleDateString('en-IN', { day: '2-
 export const DEFAULT_SETTINGS = {
   shopName: 'RK MOBILE', ownerName: 'Rahul Kumar Gupta', phone: '', whatsapp: '',
   address: 'Revtipur Dumderwa, Ghazipur, Uttar Pradesh, India', hours: '9:00 AM – 8:00 PM (Daily)',
-  mapsUrl: '', facebook: '', instagram: '', youtube: '', codEnabled: true,
+  mapsUrl: '', facebook: '', instagram: '', youtube: '',
 }
 
 // Returns null when no WhatsApp number is configured (callers hide/disable the button).

@@ -148,7 +148,6 @@ export async function saveSettings(s) {
     shop_name: s.shopName.trim(), owner_name: s.ownerName.trim(), phone: s.phone || null, whatsapp_number: s.whatsapp || null,
     address: s.address.trim(), opening_hours: s.hours.trim(), maps_url: s.mapsUrl.trim() || null,
     facebook_url: s.facebook.trim() || null, instagram_url: s.instagram.trim() || null, youtube_url: s.youtube.trim() || null,
-    cod_enabled: s.codEnabled,
   }
   return mapSettings(ok(await supabase.from('shop_settings').update(row).eq('id', 1).select('*').single()))
 }

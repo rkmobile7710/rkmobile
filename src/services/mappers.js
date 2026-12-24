@@ -56,5 +56,5 @@ export const mapBooking = (r) => ({
 export const mapSettings = (r) => ({
   shopName: r.shop_name, ownerName: r.owner_name, phone: r.phone || '', whatsapp: r.whatsapp_number || '',
   address: r.address, hours: r.opening_hours, mapsUrl: r.maps_url || '', facebook: r.facebook_url || '',
-  instagram: r.instagram_url || '', youtube: r.youtube_url || '', codEnabled: r.cod_enabled,
+  instagram: r.instagram_url || '', youtube: r.youtube_url || '',
 })

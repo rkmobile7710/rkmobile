@@ -55,7 +55,7 @@ Check that `.env` is not in `git status` before the first commit.
 ## Production checklist (do after every deploy)
 - [ ] Home loads; banner, categories, product sections show; no red errors in the browser console.
 - [ ] `/products`: filters, sort, page 2 work. Open a product: price, stock, images correct.
-- [ ] Add to cart, change quantity, checkout with Cash on Delivery: order number shown; WhatsApp link opens.
+- [ ] Add to cart, change quantity, checkout with Shop Pickup: order number shown; WhatsApp link opens.
 - [ ] Log in as admin at `/admin/login`: the order is listed; set it to *Confirmed*: stock drops by the quantity.
 - [ ] Cancel that order: stock is restored.
 - [ ] Customer account: `/orders` shows only own orders. A logged-out visit to `/admin` redirects to login; a normal customer account cannot open `/admin`.
@@ -86,6 +86,6 @@ tests/                       unit + browser tests   docs/                setup g
 ```
 
 ## Known limits
-- Online payment gateway is not connected (structure is ready: orders have payment method/status). Today: Cash on Delivery and Shop Pickup.
+- Online payment gateway is not connected (structure is ready: orders have payment method/status). Today: Shop Pickup and WhatsApp Order Confirmation.
 - Order and sales figures in admin load the latest 500 records.
 - Email confirmations use Supabase's built-in mailer (rate-limited): add SMTP before heavy sign-up traffic.

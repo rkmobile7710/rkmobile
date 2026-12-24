@@ -128,7 +128,7 @@ export default function ProductDetails() {
             {!out && (
               <ul className="mt-5 space-y-3 border-t pt-4 text-sm" aria-label="Pickup and delivery" data-testid="delivery-info">
                 <li className="flex gap-3"><Store size={20} className="mt-0.5 shrink-0 text-brand" /><div><p className="font-semibold text-navy">Pick up from our shop</p><p className="text-slate-500">{settings.address}</p>{settings.hours && <p className="text-slate-500">{settings.hours}</p>}</div></li>
-                <li className="flex gap-3"><Truck size={20} className="mt-0.5 shrink-0 text-brand" /><div><p className="font-semibold text-navy">Home delivery</p><p className="text-slate-500">Delivery details are confirmed by the shop when you order.{settings.codEnabled ? ' Cash on Delivery is available.' : ''}</p></div></li>
+                <li className="flex gap-3"><Truck size={20} className="mt-0.5 shrink-0 text-brand" /><div><p className="font-semibold text-navy">Home delivery</p><p className="text-slate-500">Delivery details are confirmed by the shop when you order.</p></div></li>
               </ul>
             )}
           </div>

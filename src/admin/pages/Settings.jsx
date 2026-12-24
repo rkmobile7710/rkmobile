@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Store, Phone, Share2, CreditCard } from 'lucide-react'
+import { Store, Phone, Share2 } from 'lucide-react'
 import { useAdmin } from '../context/AdminContext.jsx'
 import { PageHeader, Field, Card, Toggle, Busy } from '../components/ui.jsx'
 
@@ -53,9 +53,6 @@ export default function Settings() {
           <Field label="Facebook link" error={err.facebook}><input className="input" placeholder="https://…" value={f.facebook} onChange={set('facebook')} /></Field>
           <Field label="Instagram link" error={err.instagram}><input className="input" placeholder="https://…" value={f.instagram} onChange={set('instagram')} /></Field>
           <Field label="YouTube link" error={err.youtube}><input className="input" placeholder="https://…" value={f.youtube} onChange={set('youtube')} /></Field>
-        </Block>
-        <Block icon={CreditCard} title="Payments" hint="What customers can choose at checkout.">
-          <div className="flex items-center gap-3 sm:col-span-2"><Toggle label="Cash on Delivery" checked={f.codEnabled} onChange={(v) => setF({ ...f, codEnabled: v })} /><span className="text-sm">Allow Cash on Delivery at checkout</span></div>
         </Block>
         <div className="sticky bottom-0 z-10 -mx-1 flex items-center justify-end gap-2 rounded-xl border border-slate-200 bg-white/95 p-3 shadow-lift backdrop-blur">
           <span className={`mr-auto text-sm font-medium ${dirty ? 'text-amber-700' : 'text-slate-500'}`}>{dirty ? 'You have unsaved changes' : 'All changes saved'}</span>

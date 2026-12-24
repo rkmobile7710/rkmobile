@@ -13,7 +13,7 @@ export function friendlyError(e) {
   if (code === '23514') return 'One of the values is not allowed. Please check the form'
   if (code === '42501' || /row-level security|permission denied/i.test(msg)) return 'You do not have permission to do this'
   if (code === 'PGRST301' || /jwt/i.test(msg)) return 'Your session expired. Please sign in again'
-  if (code === 'P0001' || /^Insufficient stock|^Only \d|cart|no longer available|Cash on delivery|Stock cannot go below zero|Enter a (valid|complete|quantity)/i.test(msg)) return msg
+  if (code === 'P0001' || /^Insufficient stock|^Only \d|cart|no longer available|Stock cannot go below zero|Enter a (valid|complete|quantity)/i.test(msg)) return msg
   if (code === '22P02' && /uuid/i.test(msg)) return 'A product in your cart is invalid. Please remove it and try again'
   if (/Failed to fetch|NetworkError|Load failed/i.test(msg)) return 'Network problem. Check your internet connection and try again'
   if (/Invalid login credentials/i.test(msg)) return 'Incorrect email or password'

@@ -962,3 +962,28 @@ create policy "admin manages card samples" on storage.objects
   for all to authenticated
   using      (bucket_id = 'card-samples' and public.is_admin())
   with check (bucket_id = 'card-samples' and public.is_admin());
+
+-- Shop bills. bill_no comes from the database. Admin only; saved bills cannot be changed.
+create table public.bills (
+  id         uuid primary key default gen_random_uuid(),
+  bill_no    bigint generated always as identity unique,
+  order_id   uuid unique references public.orders(id) on delete set null,
+  data       jsonb not null,
+  created_at timestamptz not null default now()
+);
+alter table public.bills enable row level security;
+revoke all on public.bills from anon, authenticated;
+grant select, insert on public.bills to authenticated;
+create policy bills_admin_select on public.bills for select to authenticated using (public.is_admin());
+create policy bills_admin_insert on public.bills for insert to authenticated with check (public.is_admin());
+
+-- Cash on Delivery is removed: place_order() refuses 'cod' while cod_enabled is false,
+-- and the constraint keeps it false. Old orders stay as they are.
+update public.shop_settings set cod_enabled = false;
+alter table public.shop_settings alter column cod_enabled set default false;
+alter table public.shop_settings add constraint shop_settings_no_cod check (not cod_enabled);
+
+-- Card samples may also be PDF files (up to 10 MB).
+update storage.buckets set file_size_limit = 10485760,
+  allowed_mime_types = array['image/jpeg','image/png','image/webp','application/pdf']
+where id = 'card-samples';

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useQueryClient } from '@tanstack/react-query'
-import { ShieldCheck, Store, Truck, MessageCircle, CreditCard, AlertTriangle, User } from 'lucide-react'
+import { ShieldCheck, Store, MessageCircle, CreditCard, AlertTriangle, User } from 'lucide-react'
 import { useShop } from '../context/ShopContext.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useSettings } from '../context/SettingsContext.jsx'
@@ -16,7 +16,7 @@ import { friendlyError } from '../lib/errors.js'
 import { placeOrder } from '../services/orders.js'
 import { PAYMENT_METHODS, getMethod } from '../services/payments.js'
 
-const ICONS = { cod: Truck, shop_pickup: Store, whatsapp: MessageCircle, online: CreditCard }
+const ICONS = { shop_pickup: Store, whatsapp: MessageCircle, online: CreditCard }
 const digits = (v, n) => v.replace(/\D/g, '').slice(0, n)
 
 const Err = ({ id, text }) => (text ? <p id={id} role="alert" className="mt-1 text-xs text-red-600">{text}</p> : null)

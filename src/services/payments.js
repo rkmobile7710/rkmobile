@@ -9,8 +9,6 @@
 import { orderMessage } from '../lib/whatsapp.js'
 
 export const PAYMENT_METHODS = [
-  { id: 'cod', label: 'Cash on Delivery', help: 'Pay in cash when the order is delivered.', needsAddress: true,
-    enabled: (settings) => settings.codEnabled, disabledReason: 'Cash on delivery is not available right now.' },
   { id: 'shop_pickup', label: 'Shop Pickup', help: 'Collect from the shop and pay there. No address needed.', needsAddress: false,
     enabled: () => true },
   { id: 'whatsapp', label: 'WhatsApp Order Confirmation', help: 'We confirm the details with you on WhatsApp before dispatch.', needsAddress: true,
