@@ -1,7 +1,8 @@
+import logo from '../assets/logo-light.png'
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, m } from 'framer-motion'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { User, Heart, ShoppingCart, Menu, X, Smartphone, ChevronDown, Phone, Package } from 'lucide-react'
+import { User, Heart, ShoppingCart, Menu, X, ChevronDown, Phone, Package } from 'lucide-react'
 import { useShop } from '../context/ShopContext.jsx'
 import { useAuth } from '../context/AuthContext.jsx'
 import { useSettings } from '../context/SettingsContext.jsx'
@@ -39,7 +40,6 @@ export default function Navbar() {
   const { user } = useAuth()
   const { settings } = useSettings()
   const { categories } = useCategories()
-  const [first, ...rest] = settings.shopName.split(' ')
   const cartBump = useBump(cartCount), wishBump = useBump(wishlist.length)
 
   useEffect(() => { setOpen(false); setMega(false) }, [pathname])
@@ -72,11 +72,7 @@ export default function Navbar() {
         <div className="container-x flex items-center gap-3 py-2.5 lg:gap-5">
           <button ref={menuBtn} className="icon-btn -ml-2 p-2 text-white lg:hidden" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}><Menu size={24} /></button>
           <Link to="/" className="group flex shrink-0 items-center gap-2 text-white" aria-label={`${settings.shopName} home`}>
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-brand to-blue-700 shadow-md shadow-brand/30 transition-transform duration-300 group-hover:rotate-6 group-hover:scale-105"><Smartphone size={20} /></span>
-            <span className="leading-none">
-              <span className="block text-lg font-extrabold tracking-tight">{first} <span className="text-accent">{rest.join(' ')}</span></span>
-              <span className="hidden text-[10px] font-medium uppercase tracking-[0.14em] text-white/60 xl:block">Accessories · Repair · Digital</span>
-            </span>
+            <img src={logo} alt="" width="600" height="381" className="h-12 w-auto transition-transform duration-300 group-hover:scale-105 sm:h-14" />
           </Link>
           <SearchBox className="ml-auto hidden min-w-0 max-w-xl flex-1 md:block lg:mx-4" />
           <div className="ml-auto flex shrink-0 items-center gap-4 sm:gap-5 md:ml-0">
@@ -134,7 +130,7 @@ export default function Navbar() {
             <m.nav aria-label="Menu" className="absolute inset-y-0 left-0 flex w-[85%] max-w-sm flex-col bg-white shadow-2xl" initial={{ x: '-100%' }} animate={{ x: 0 }} exit={{ x: '-100%' }} transition={{ type: 'tween', duration: 0.25 }}>
               <div className="flex items-center justify-between bg-navy px-4 py-4 text-white">
                 <div>
-                  <p className="font-extrabold">{first} <span className="text-accent">{rest.join(' ')}</span></p>
+                  <img src={logo} alt={settings.shopName} className="mb-1 h-14 w-auto" />
                   <p className="text-xs text-white/70">{user ? 'Signed in' : 'Welcome, guest'}</p>
                 </div>
                 <button data-autofocus aria-label="Close menu" onClick={() => setOpen(false)} className="-mr-1.5 rounded-lg p-2 hover:bg-white/10"><X size={22} /></button>

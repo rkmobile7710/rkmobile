@@ -1,3 +1,4 @@
+import mark from '../../assets/logo-mark-light.png?inline'
 import { amountInWords, billTotal } from '../../lib/bill.js'
 
 const NAVY = '#121a2a', GOLD = '#d4a436', CREAM = '#f6f3ea', LINE = '#e6e0ce', GREY = '#6b7280'
@@ -19,8 +20,7 @@ export default function BillSheet({ bill }) {
     <svg viewBox="0 0 579 819" width="100%" fontFamily="Arial, Helvetica, sans-serif" role="img" aria-label={`Bill ${bill.bill_no}`}>
       <rect width="579" height="819" fill="#fff" />
       <path d="M0 0H579V128L0 171Z" fill={NAVY} /><path d="M0 171L579 128V136L0 180Z" fill={GOLD} />
-      <g fill="none" stroke={GOLD} strokeWidth="2.5"><rect x="35" y="26" width="57" height="94" rx="11" /><path d="M55 36H72" /><circle cx="63" cy="109" r="3.5" /></g>
-      <T x={63} y={80} size={24} fill="#fff" bold anchor="middle">RK</T>
+      <image href={mark} x="18" y="36" width="86" height="66" />
       <T x={110} y={69} size={36} fill="#fff" bold>RK <tspan fill={GOLD}>MOBILE</tspan></T>
       <T x={113} y={91} size={11.5} fill="#fff" bold>Pro. Rahul Kumar Gupta</T>
       <T x={113} y={107} size={9.5} fill="#fff">Dumderva, Reotipur, Ghazipur (232328)</T>

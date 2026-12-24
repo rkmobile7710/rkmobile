@@ -1,16 +1,16 @@
+import logo from '../assets/logo-light.png'
 import { Link } from 'react-router-dom'
 import { MapPin, Clock, User, Phone, Facebook, Instagram, Youtube } from 'lucide-react'
 import { useSettings } from '../context/SettingsContext.jsx'
 
 export default function Footer() {
   const { settings: s } = useSettings()
-  const [first, ...rest] = s.shopName.split(' ')
   const socials = [[s.facebook, Facebook, 'Facebook'], [s.instagram, Instagram, 'Instagram'], [s.youtube, Youtube, 'YouTube']].filter(([url]) => url)
   return (
     <footer className="mt-16 bg-navy text-slate-300">
       <div className="container-x grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="text-xl font-extrabold text-white">{first} <span className="text-accent">{rest.join(' ')}</span></p>
+          <img src={logo} alt={s.shopName} width="600" height="381" className="h-24 w-auto" />
           <p className="mt-2 text-sm">Mobile accessories, smartphone repair, printing and digital services.</p>
           {socials.length > 0 && (
             <div className="mt-4 flex gap-3">

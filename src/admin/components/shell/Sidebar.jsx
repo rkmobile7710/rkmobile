@@ -1,3 +1,4 @@
+import mark from '../../../assets/logo-mark-light.png'
 import { NavLink, Link } from 'react-router-dom'
 import { ExternalLink, LogOut, X } from 'lucide-react'
 import { NAV_GROUPS } from './nav.js'
@@ -8,8 +9,8 @@ export default function Sidebar({ collapsed = false, badges, who, initial, onLog
   return (
     <div className="flex h-full flex-col bg-gradient-to-b from-navy to-[#0b1220] text-slate-300">
       <div className={`flex h-16 shrink-0 items-center gap-3 border-b border-white/10 ${collapsed ? 'justify-center' : 'px-4'}`}>
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand text-sm font-extrabold text-white">RK</span>
-        {!collapsed && <span className="text-base font-extrabold tracking-wide text-white">RK <span className="text-accent">ADMIN</span></span>}
+        <img src={mark} alt="RK MOBILE" className="h-9 w-auto shrink-0" />
+        {!collapsed && <span className="text-base font-extrabold tracking-wide text-white"><span className="text-accent">ADMIN</span></span>}
         {onClose && <button data-autofocus className="ml-auto rounded-lg p-2 hover:bg-white/10" aria-label="Close menu" onClick={onClose}><X size={20} /></button>}
       </div>
       <nav aria-label="Admin" className="no-scrollbar flex-1 overflow-y-auto px-3 py-3">

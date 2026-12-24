@@ -27,7 +27,7 @@ export default function Home() {
   const [booking, setBooking] = useState(null)
 
   const { featured = [], bestSellers = [], newest = [], offers = [], accessories = [] } = sections || {}
-  const ld = useMemo(() => localBusinessLd(settings, window.location.origin, `${window.location.origin}/favicon.svg`), [settings])
+  const ld = useMemo(() => localBusinessLd(settings, window.location.origin, `${window.location.origin}/logo.png`), [settings])
   useSeo({ jsonLd: ld })
   const wa = waLink(`Hello ${settings.shopName}, I have a question.`)
   const noProducts = !loading && !error && newest.length === 0
