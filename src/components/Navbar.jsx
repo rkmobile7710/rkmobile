@@ -1,3 +1,4 @@
+import wideLogo from '../assets/logo-wide-light.png'
 import logo from '../assets/logo-light.png'
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, m } from 'framer-motion'
@@ -72,7 +73,7 @@ export default function Navbar() {
         <div className="container-x flex items-center gap-3 py-2.5 lg:gap-5">
           <button ref={menuBtn} className="icon-btn -ml-2 p-2 text-white lg:hidden" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}><Menu size={24} /></button>
           <Link to="/" className="group flex shrink-0 items-center gap-2 text-white" aria-label={`${settings.shopName} home`}>
-            <img src={logo} alt="" width="600" height="381" className="h-12 w-auto transition-transform duration-300 group-hover:scale-105 sm:h-14" />
+            <img src={wideLogo} alt="" width="748" height="200" className="h-9 w-auto transition-transform duration-300 group-hover:scale-105 sm:h-12" />
           </Link>
           <SearchBox className="ml-auto hidden min-w-0 max-w-xl flex-1 md:block lg:mx-4" />
           <div className="ml-auto flex shrink-0 items-center gap-4 sm:gap-5 md:ml-0">
