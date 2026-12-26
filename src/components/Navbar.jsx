@@ -1,3 +1,4 @@
+import { lockScroll } from '../lib/scrollLock.js'
 import wideLogo from '../assets/logo-wide-light.png'
 import logo from '../assets/logo-light.png'
 import { useEffect, useRef, useState } from 'react'
@@ -51,7 +52,7 @@ export default function Navbar() {
     document.addEventListener('mousedown', h); document.addEventListener('keydown', k)
     return () => { document.removeEventListener('mousedown', h); document.removeEventListener('keydown', k) }
   }, [])
-  useEffect(() => { document.body.style.overflow = open ? 'hidden' : ''; return () => { document.body.style.overflow = '' } }, [open])
+  useEffect(() => (open ? lockScroll() : undefined), [open])
   // mobile menu is a dialog: focus moves into it, Tab stays inside, and focus returns to the menu button when it closes
   useEffect(() => {
     if (!open) return

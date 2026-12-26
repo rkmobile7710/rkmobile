@@ -1,3 +1,4 @@
+import { lockScroll } from '../lib/scrollLock.js'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { focusables, trapTab } from '../lib/focusTrap.js'
@@ -8,7 +9,6 @@ import { focusables, trapTab } from '../lib/focusTrap.js'
 // before `onClose` runs. `children` may be a function: <Overlay onClose={...}>{(close) => <div>…</div>}</Overlay>.
 const EXIT_MS = 170
 const open = []   // every Overlay on screen, oldest first: only the topmost one reacts to the keyboard
-let pageOverflow = ''   // body overflow from before the first dialog opened
 const prefersReduced = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
 export default function Overlay({ onClose, children, className = '' }) {
@@ -21,12 +21,14 @@ export default function Overlay({ onClose, children, className = '' }) {
     if (timer.current) return
     if (prefersReduced()) return latest.current()
     setClosing(true)
-    timer.current = setTimeout(() => latest.current(), EXIT_MS)
+    timer.current = setTimeout(() => {
+      // onClose may keep the dialog open (e.g. "Discard changes?"), so make it usable again
+      timer.current = 0; setClosing(false); latest.current()
+    }, EXIT_MS)
   }, [])
   useEffect(() => () => clearTimeout(timer.current), [])
   useEffect(() => {
-    if (!open.length) pageOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    const unlock = lockScroll()
     const opener = document.activeElement
     const me = root.current
     open.push(me)
@@ -46,8 +48,7 @@ export default function Overlay({ onClose, children, className = '' }) {
     return () => {
       window.removeEventListener('keydown', h)
       open.splice(open.indexOf(me), 1)
-      // dialogs can close in any order (or together): unlock the page only when the last one is gone
-      if (!open.length) document.body.style.overflow = pageOverflow
+      unlock()
       // give focus back to the control that opened the dialog, unless another dialog or control has already taken it
       const now = document.activeElement
       if (opener && opener !== document.body && document.contains(opener) && (!now || now === document.body || me.contains(now))) opener.focus?.({ preventScroll: true })

@@ -1,3 +1,4 @@
+import { lockScroll } from '../lib/scrollLock.js'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
@@ -21,9 +22,9 @@ export default function Lightbox({ images, index, onIndex, onClose }) {
   useEffect(() => {
     if (!open) return
     const opener = document.activeElement
-    const prev = document.body.style.overflow; document.body.style.overflow = 'hidden'
+    const unlock = lockScroll()
     closeBtn.current?.focus()
-    return () => { document.body.style.overflow = prev; if (opener && opener.isConnected) opener.focus?.() }
+    return () => { unlock(); if (opener && opener.isConnected) opener.focus?.() }
   }, [open])
   useEffect(() => {
     if (!open) return

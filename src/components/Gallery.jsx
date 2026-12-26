@@ -1,3 +1,4 @@
+import { lockScroll } from '../lib/scrollLock.js'
 import { useCallback, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react'
@@ -9,10 +10,10 @@ export default function Gallery({ images }) {
   const step = useCallback((d) => setOpen((o) => (o + d + n) % n), [n])
   useEffect(() => {
     if (open < 0) return
-    const prev = document.body.style.overflow; document.body.style.overflow = 'hidden'
+    const unlock = lockScroll()
     const h = (e) => { if (e.key === 'Escape') setOpen(-1); else if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1) }
     window.addEventListener('keydown', h)
-    return () => { document.body.style.overflow = prev; window.removeEventListener('keydown', h) }
+    return () => { unlock(); window.removeEventListener('keydown', h) }
   }, [open, step])
   const span = ['sm:col-span-2 sm:row-span-2', '', '', '', 'sm:col-span-2', '', '']
   return (

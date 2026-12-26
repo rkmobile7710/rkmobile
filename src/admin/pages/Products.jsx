@@ -37,7 +37,7 @@ function ProductForm({ initial, onClose }) {
     setReading(false)
   }
   const setSpec = (i, k, v) => setF({ ...f, specList: f.specList.map((s, n) => (n === i ? { ...s, [k]: v } : s)) })
-  const tryClose = () => (snapshot(f) !== start && !busy ? setDiscard(true) : onClose())
+  const tryClose = () => ((snapshot(f) !== start || f.images.some((i) => i.file)) && !busy ? setDiscard(true) : onClose())
   const price = Number(f.price), mrp = Number(f.mrp)
   const off = price > 0 && mrp > price ? discountPct(price, mrp) : 0
   const submit = async (e) => {
@@ -61,7 +61,7 @@ function ProductForm({ initial, onClose }) {
   return (
     <Modal wide title={f.id ? 'Edit Product' : 'Add Product'} subtitle={f.id ? f.sku : 'Fill in the details. Fields marked * are required.'} onClose={tryClose}
       footer={<><button type="button" className="btn btn-outline" onClick={tryClose}>Cancel</button>
-        <button type="submit" form={FORM_ID} className="btn btn-primary" disabled={busy}><Busy on={busy}>{f.id ? 'Save changes' : 'Add product'}</Busy></button></>}>
+        <button type="submit" form={FORM_ID} className="btn btn-primary" disabled={busy || reading}><Busy on={busy}>{f.id ? 'Save changes' : 'Add product'}</Busy></button></>}>
       <form id={FORM_ID} onSubmit={submit} noValidate className="space-y-4">
         <Section title="Basic information">
           <div className="grid gap-4 sm:grid-cols-2">

@@ -1,3 +1,4 @@
+import { lockScroll } from '../lib/scrollLock.js'
 import { useEffect, useRef } from 'react'
 import { useNavigate, useLocation, Link } from 'react-router-dom'
 import { AnimatePresence, m, useReducedMotion } from 'framer-motion'
@@ -52,8 +53,7 @@ export default function CartDrawer() {
     if (!cartOpen) return
     // keyboard + focus: Escape closes, Tab stays inside, the page behind does not scroll, focus returns to what opened the cart
     const opener = document.activeElement
-    const prevOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
+    const unlock = lockScroll()
     const t = setTimeout(() => closeBtn.current?.focus(), 30)
     const h = (e) => {
       if (e.key === 'Escape') return setCartOpen(false)
@@ -65,7 +65,7 @@ export default function CartDrawer() {
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus() }
     }
     window.addEventListener('keydown', h)
-    return () => { clearTimeout(t); window.removeEventListener('keydown', h); document.body.style.overflow = prevOverflow; if (opener && opener.isConnected) opener.focus?.() }
+    return () => { clearTimeout(t); window.removeEventListener('keydown', h); unlock(); if (opener && opener.isConnected) opener.focus?.() }
   }, [cartOpen, setCartOpen])
 
   const close = () => setCartOpen(false)

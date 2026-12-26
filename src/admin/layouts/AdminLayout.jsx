@@ -1,3 +1,4 @@
+import { lockScroll } from '../../lib/scrollLock.js'
 import { useEffect, useRef, useState } from 'react'
 import { trapTab } from '../../lib/focusTrap.js'
 import { useSeo } from '../../hooks/useSeo.js'
@@ -51,15 +52,14 @@ function Shell() {
   useEffect(() => {
     if (!open) return
     const opener = document.activeElement, behind = page.current
-    const overflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'; behind.setAttribute('inert', '')
+    const unlock = lockScroll(); behind.setAttribute('inert', '')
     drawer.current.querySelector('[data-autofocus]')?.focus()
     const key = (e) => { if (e.key === 'Escape') setOpen(false); else trapTab(e, drawer.current) }
     const wide = window.matchMedia('(min-width: 1024px)')
     const resize = () => wide.matches && setOpen(false)
     window.addEventListener('keydown', key); wide.addEventListener('change', resize)
     return () => {
-      document.body.style.overflow = overflow; behind.removeAttribute('inert')
+      unlock(); behind.removeAttribute('inert')
       window.removeEventListener('keydown', key); wide.removeEventListener('change', resize)
       opener?.focus?.()
     }
