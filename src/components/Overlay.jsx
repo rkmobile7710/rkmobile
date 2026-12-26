@@ -8,6 +8,7 @@ import { focusables, trapTab } from '../lib/focusTrap.js'
 // before `onClose` runs. `children` may be a function: <Overlay onClose={...}>{(close) => <div>…</div>}</Overlay>.
 const EXIT_MS = 170
 const open = []   // every Overlay on screen, oldest first: only the topmost one reacts to the keyboard
+let pageOverflow = ''   // body overflow from before the first dialog opened
 const prefersReduced = () => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
 
 export default function Overlay({ onClose, children, className = '' }) {
@@ -24,7 +25,7 @@ export default function Overlay({ onClose, children, className = '' }) {
   }, [])
   useEffect(() => () => clearTimeout(timer.current), [])
   useEffect(() => {
-    const prev = document.body.style.overflow
+    if (!open.length) pageOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
     const opener = document.activeElement
     const me = root.current
@@ -43,8 +44,10 @@ export default function Overlay({ onClose, children, className = '' }) {
     }
     window.addEventListener('keydown', h)
     return () => {
-      document.body.style.overflow = prev; window.removeEventListener('keydown', h)
+      window.removeEventListener('keydown', h)
       open.splice(open.indexOf(me), 1)
+      // dialogs can close in any order (or together): unlock the page only when the last one is gone
+      if (!open.length) document.body.style.overflow = pageOverflow
       // give focus back to the control that opened the dialog, unless another dialog or control has already taken it
       const now = document.activeElement
       if (opener && opener !== document.body && document.contains(opener) && (!now || now === document.body || me.contains(now))) opener.focus?.({ preventScroll: true })
