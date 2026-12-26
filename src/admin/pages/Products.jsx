@@ -5,7 +5,7 @@ import { usePaged } from '../../hooks/usePaged.js'
 import Pagination from '../../components/Pagination.jsx'
 import { useAdmin } from '../context/AdminContext.jsx'
 import { PageHeader, Modal, ConfirmDialog, Field, Section, Toggle, TableWrap, Th, Td, Empty, ImageUploader, SearchInput, SummaryStrip, Pill, StockPill, Busy } from '../components/ui.jsx'
-import PhotoAdd from '../components/PhotoAdd.jsx'
+import PhotoAdd, { describePhoto, detailsFrom } from '../components/PhotoAdd.jsx'
 import ImageBox from '../../components/ImageBox.jsx'
 import { formatPrice, discountPct } from '../../lib/utils.js'
 import { LOW_STOCK } from '../../lib/constants.js'
@@ -19,6 +19,23 @@ function ProductForm({ initial, onClose }) {
   const [f, setF] = useState(initial); const [err, setErr] = useState({}); const [busy, setBusy] = useState(false); const [discard, setDiscard] = useState(false)
   const [start] = useState(() => snapshot(initial))
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
+  const [reading, setReading] = useState(false)
+  // A new photo on a product without a name fills the empty boxes. Typed values are never overwritten.
+  const addImages = async (images) => {
+    setF((v) => ({ ...v, images }))
+    const file = images.find((i) => i.file)?.file
+    if (f.id || f.name.trim() || reading || !file) return
+    setReading(true)
+    try {
+      const { out } = await describePhoto(file, products, categories)
+      const d = detailsFrom(out, categories)
+      if (!d.name) notify('Could not read details from this photo. Take a closer photo of the box.', 'err')
+      setF((v) => ({ ...v, name: v.name || d.name, brand: v.brand || d.brand, description: v.description || d.description,
+        category: v.category || d.category, mrp: v.mrp || d.mrp, sku: v.sku || `RK-${Date.now().toString(36).toUpperCase()}`,
+        specList: v.specList.some((s) => s.k) || !d.specList.length ? v.specList : d.specList }))
+    } catch (e) { notify(e.message, 'err') }
+    setReading(false)
+  }
   const setSpec = (i, k, v) => setF({ ...f, specList: f.specList.map((s, n) => (n === i ? { ...s, [k]: v } : s)) })
   const tryClose = () => (snapshot(f) !== start && !busy ? setDiscard(true) : onClose())
   const price = Number(f.price), mrp = Number(f.mrp)
@@ -72,7 +89,7 @@ function ProductForm({ initial, onClose }) {
             </div>))}
           <button type="button" className="text-sm font-semibold text-brand hover:underline" onClick={() => setF({ ...f, specList: [...f.specList, { k: '', v: '' }] })}>+ Add specification</button>
         </Section>
-        <Section title="Product images"><ImageUploader images={f.images} onChange={(images) => setF({ ...f, images })} /></Section>
+        <Section title="Product images"><ImageUploader images={f.images} onChange={addImages} />{reading && <p role="status" className="mt-2 text-sm text-brand">Reading details from photo…</p>}</Section>
         <Section title="Visibility">
           <div className="flex flex-wrap gap-x-8 gap-y-3">
             <label className="flex items-center gap-2 text-sm"><Toggle label="Featured" checked={f.featured} onChange={(v) => setF({ ...f, featured: v })} /> Featured product</label>
