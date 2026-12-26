@@ -21,7 +21,7 @@ export default function PhotoSell({ products, notify, onFound }) {
       const { data: { session } } = await supabase.auth.getSession()
       const r = await fetch('/api/identify', { method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${session?.access_token}` },
         body: JSON.stringify({ image: await shrink(file), products: products.map(({ id, name }) => ({ id, name })) }) })
-      const out = await r.json()
+      const out = await r.json().catch(() => ({ error: `Photo server did not reply properly (code ${r.status})` }))
       if (!r.ok) throw new Error(out.error)
       const product = products.find((p) => String(p.id) === String(out.id))
       if (!product) notify(`Product not matched (${out.seen || 'unclear photo'}). Use the minus button.`, 'err')
