@@ -8,8 +8,8 @@ import { billTotal } from '../../lib/bill.js'
 import { supabase } from '../../lib/supabase.js'
 import { formatPrice } from '../../lib/utils.js'
 
-export default function SellModal({ product, qty, onClose, onSold }) {
-  const [f, setF] = useState({ qty, cost: '', sell: product.price, name: '', mobile: '', imei: '' })
+export default function SellModal({ product, qty, imei = '', onClose, onSold }) {
+  const [f, setF] = useState({ qty, cost: '', sell: product.price, name: '', mobile: '', imei })
   const [bill, setBill] = useState(null); const [error, setError] = useState(''); const [busy, setBusy] = useState(false)
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value })
 

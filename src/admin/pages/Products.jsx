@@ -5,6 +5,7 @@ import { usePaged } from '../../hooks/usePaged.js'
 import Pagination from '../../components/Pagination.jsx'
 import { useAdmin } from '../context/AdminContext.jsx'
 import { PageHeader, Modal, ConfirmDialog, Field, Section, Toggle, TableWrap, Th, Td, Empty, ImageUploader, SearchInput, SummaryStrip, Pill, StockPill, Busy } from '../components/ui.jsx'
+import PhotoAdd from '../components/PhotoAdd.jsx'
 import ImageBox from '../../components/ImageBox.jsx'
 import { formatPrice, discountPct } from '../../lib/utils.js'
 import { LOW_STOCK } from '../../lib/constants.js'
@@ -105,7 +106,8 @@ export default function Products() {
   const clear = () => { setQ(''); setCat(''); setStatus(''); setStock('') }
   return (
     <>
-      <PageHeader title="Products" subtitle={`${products.length} products`}><button className="btn btn-primary" onClick={() => setEdit(blank)}><Plus size={16} /> Add Product</button></PageHeader>
+      <PageHeader title="Products" subtitle={`${products.length} products`}><PhotoAdd products={products} categories={categories} notify={notify} onReady={setEdit} />
+        <button className="btn btn-primary" onClick={() => setEdit(blank)}><Plus size={16} /> Add Product</button></PageHeader>
       <SummaryStrip items={[['All products', products.length], ['Published', products.filter((p) => p.published).length, 'text-green-700'],
         ['Low stock', products.filter((p) => p.stock > 0 && p.stock <= LOW_STOCK).length, 'text-orange-600'], ['Out of stock', products.filter((p) => p.stock === 0).length, 'text-red-600']]} />
       <div className="mb-4 flex flex-wrap gap-3">

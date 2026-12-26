@@ -4,6 +4,7 @@ import { usePaged } from '../../hooks/usePaged.js'
 import Pagination from '../../components/Pagination.jsx'
 import { useAdmin } from '../context/AdminContext.jsx'
 import { PageHeader, TableWrap, Th, Td, Empty, SearchInput, StockPill, SummaryStrip } from '../components/ui.jsx'
+import PhotoSell from '../components/PhotoSell.jsx'
 import SellModal from '../components/SellModal.jsx'
 import { supabase } from '../../lib/supabase.js'
 import { formatPrice } from '../../lib/utils.js'
@@ -48,6 +49,7 @@ export default function Inventory() {
         </div>)}
       <SummaryStrip items={[['Products', products.length], ['In stock', products.length - low.length - out.length, 'text-green-700'], ['Low stock', low.length, 'text-orange-600'], ['Out of stock', out.length, 'text-red-600'], ["Today's profit", formatPrice(profit), 'text-green-700']]} />
       <div className="mb-4 flex flex-wrap gap-3">
+        <PhotoSell products={products} notify={notify} onFound={setSelling} />
         <SearchInput label="Search inventory" placeholder="Search name or SKU…" value={q} onChange={setQ} />
         <select aria-label="Stock filter" className="input !w-auto" value={f} onChange={(e) => setF(e.target.value)}><option value="">All stock</option><option value="low">Low stock</option><option value="out">Out of stock</option></select>
       </div>
